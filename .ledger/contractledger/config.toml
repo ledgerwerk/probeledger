@@ -1,0 +1,30 @@
+schema_version = 1
+
+[analysis]
+include = []
+exclude = [
+  ".git",
+  ".ledger",
+  ".venv",
+  "__pycache__",
+  "build",
+  "dist",
+  "tests",
+]
+
+[contracts]
+require_public = false
+public_mode = "names"
+public_modules = []
+protect_signatures = false
+
+[effects]
+mode = "warn"
+vocabulary = "standard"
+allow = []
+
+[baseline]
+mode = "manual"
+
+[verification]
+crosshair_timeout = 10
