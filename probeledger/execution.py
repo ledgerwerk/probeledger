@@ -52,6 +52,11 @@ def _capture(stream: BinaryIO) -> tuple[bytes, bool]:
 
 
 def _decode_output(raw: bytes) -> tuple[str, bool]:
+    """Decode output while preserving the UTF-8 byte limit.
+
+    post: len(__return__[0].encode('utf-8')) <= MAX_OUTPUT_BYTES
+    post: __return__[1] == (len(raw.decode('utf-8', errors='replace').encode('utf-8')) > MAX_OUTPUT_BYTES)
+    """
     value = raw.decode("utf-8", errors="replace")
     encoded = value.encode("utf-8")
     if len(encoded) > MAX_OUTPUT_BYTES:
@@ -118,6 +123,11 @@ def _environment(
 
 
 def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Build an object from unique keys, rejecting duplicate keys.
+
+    post: set(__return__) == {key for key, value in pairs}
+    post: all(__return__[key] is value for key, value in pairs)
+    """
     result: dict[str, Any] = {}
     for key, value in pairs:
         if key in result:
@@ -133,6 +143,12 @@ def _reject_constant(value: str) -> None:
 def _decode_protocol_result(
     raw: bytes,
 ) -> tuple[ExecutionStatus, ReturnOutcome | ExceptionOutcome | None, str | None]:
+    """Decode a worker result or return an execution error classification.
+
+    post: __return__[0] in ('completed', 'execution_error')
+    post: (__return__[0] == 'completed') == (__return__[1] is not None and __return__[2] is None)
+    post: __return__[0] != 'execution_error' or (__return__[1] is None and __return__[2] in ('invalid_protocol', 'import_error', 'unsupported_return', 'invalid_request'))
+    """
     if len(raw) > MAX_RECORD_BYTES:
         return "execution_error", None, "invalid_protocol"
     try:

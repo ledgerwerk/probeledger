@@ -19,7 +19,10 @@ class ProjectConfig(BaseModel):
 
 
 def load_config(path: Path) -> ProjectConfig:
-    """Load and validate an existing project config without creating it."""
+    """Load and validate an existing project config without creating it.
+
+    post: __return__.schema_version == 1
+    """
     if path.is_symlink():
         raise ProjectError(f"ProbeLedger config must not be a symlink: {path}")
     try:
@@ -41,7 +44,10 @@ def load_config(path: Path) -> ProjectConfig:
 
 
 def initialize_config(path: Path) -> ProjectConfig:
-    """Create the initial config atomically, or validate the existing one."""
+    """Create the initial config atomically, or validate the existing one.
+
+    post: __return__.schema_version == 1
+    """
     if path.is_symlink():
         raise ProjectError(f"ProbeLedger config must not be a symlink: {path}")
     if path.exists():

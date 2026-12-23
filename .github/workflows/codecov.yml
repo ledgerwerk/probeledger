@@ -6,7 +6,7 @@ jobs:
     env:
       OS: ubuntu-latest
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v6
     - name: Setup Python
       uses: actions/setup-python@master
     - name: 'generate report'

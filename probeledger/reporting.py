@@ -56,6 +56,12 @@ class CoverageReport:
 def _latest_by_pair(
     observations: list[Observation],
 ) -> dict[tuple[str, str], Observation]:
+    """Select a latest observation for every case and expectation pair.
+
+    post: set(__return__) == {(o.case_id, o.expectation_id) for o in observations}
+    post: all(o in observations and (o.case_id, o.expectation_id) == pair for pair, o in __return__.items())
+    post: all((o.created_at, o.id) <= (__return__[(o.case_id, o.expectation_id)].created_at, __return__[(o.case_id, o.expectation_id)].id) for o in observations)
+    """
     latest: dict[tuple[str, str], Observation] = {}
     for observation in sorted(
         observations, key=lambda item: (item.created_at, item.id)
@@ -93,7 +99,10 @@ def detect_regressions(
     project_uuid: str,
     target_id: str,
 ) -> RegressionReport:
-    """Compare current behavior with prior actuals under approved current oracles."""
+    """Compare current behavior with prior actuals under approved current oracles.
+
+    post: __return__.target_id == target_id
+    """
     revision_id, run_by_id, all_observations, current_observations = _target_evidence(
         data_root, project_uuid, target_id
     )
@@ -173,7 +182,12 @@ def coverage_report(
     project_uuid: str,
     target_id: str,
 ) -> CoverageReport:
-    """Summarize current-revision evidence without treating hypotheses as approved."""
+    """Summarize current-revision evidence without treating hypotheses as approved.
+
+    post: __return__.target_id == target_id
+    post: __return__.approved_mismatches + __return__.hypothesis_mismatches == __return__.latest_mismatches
+    post: all(count >= 0 for count in __return__.category_case_counts.values())
+    """
     revision_id, run_by_id, all_observations, current_observations = _target_evidence(
         data_root, project_uuid, target_id
     )

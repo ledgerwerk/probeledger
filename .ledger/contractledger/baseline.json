@@ -1,0 +1,465 @@
+{
+  "mode": "names",
+  "protect_signatures": false,
+  "schema_version": 2,
+  "symbols": {
+    "probeledger/comparison.py:compare_expectation": {
+      "behavior": {
+        "fingerprint": "f7723feea1f06ff17db70ab203e4e1b8e17aaebdb7836c5641a3dd19bc9e04a8",
+        "payload": [
+          {
+            "expression": "__return__ in ('match', 'mismatch', 'unresolved')",
+            "kind": "post"
+          },
+          {
+            "expression": "(__return__ == 'unresolved') == (expectation.outcome is None)",
+            "kind": "post"
+          },
+          {
+            "expression": "expectation.outcome is None or isinstance(expectation.outcome, ReturnOutcome) == isinstance(actual, ReturnOutcome) or __return__ == 'mismatch'",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/comparison.py:compare_expectation",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/config.py:initialize_config": {
+      "behavior": {
+        "fingerprint": "c2e1a7bb799f7fd0d7b4df789108e1df3253866ccf137e433669acf98c792ba4",
+        "payload": [
+          {
+            "expression": "__return__.schema_version == 1",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/config.py:initialize_config",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/config.py:load_config": {
+      "behavior": {
+        "fingerprint": "c2e1a7bb799f7fd0d7b4df789108e1df3253866ccf137e433669acf98c792ba4",
+        "payload": [
+          {
+            "expression": "__return__.schema_version == 1",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/config.py:load_config",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/execution.py:_decode_output": {
+      "behavior": {
+        "fingerprint": "6955e104db7cac8cf83ef903f0a14d767d322470e06108abf2425ad441779e7f",
+        "payload": [
+          {
+            "expression": "len(__return__[0].encode('utf-8')) <= MAX_OUTPUT_BYTES",
+            "kind": "post"
+          },
+          {
+            "expression": "__return__[1] == (len(raw.decode('utf-8', errors='replace').encode('utf-8')) > MAX_OUTPUT_BYTES)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/execution.py:_decode_output",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/execution.py:_decode_protocol_result": {
+      "behavior": {
+        "fingerprint": "1f591b6b55140732c856036030acda1499ba6baeb3ca4e441608a461486e5c6f",
+        "payload": [
+          {
+            "expression": "__return__[0] in ('completed', 'execution_error')",
+            "kind": "post"
+          },
+          {
+            "expression": "(__return__[0] == 'completed') == (__return__[1] is not None and __return__[2] is None)",
+            "kind": "post"
+          },
+          {
+            "expression": "__return__[0] != 'execution_error' or (__return__[1] is None and __return__[2] in ('invalid_protocol', 'import_error', 'unsupported_return', 'invalid_request'))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/execution.py:_decode_protocol_result",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/execution.py:_unique_object": {
+      "behavior": {
+        "fingerprint": "5aa3d26a4e6905e14e919b27b1e657ca85a43c78bf2aecb2c7382611f3eea0b3",
+        "payload": [
+          {
+            "expression": "set(__return__) == {key for key, value in pairs}",
+            "kind": "post"
+          },
+          {
+            "expression": "all(__return__[key] is value for key, value in pairs)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/execution.py:_unique_object",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/exploration.py:_latest_by_case": {
+      "behavior": {
+        "fingerprint": "63d7da07a5bfc928474903dc0d6734fec17ff86f5bb64c1244c954c81a7deca0",
+        "payload": [
+          {
+            "expression": "set(__return__) == {o.case_id for o in observations}",
+            "kind": "post"
+          },
+          {
+            "expression": "all(o in observations and o.case_id == case_id for case_id, o in __return__.items())",
+            "kind": "post"
+          },
+          {
+            "expression": "all((o.created_at, o.id) <= (__return__[o.case_id].created_at, __return__[o.case_id].id) for o in observations)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/exploration.py:_latest_by_case",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/exploration.py:build_exploration_context": {
+      "behavior": {
+        "fingerprint": "0343819bde5150624e8b9d5124e838bb7da4014b7bbbf2c123723aefb235685c",
+        "payload": [
+          {
+            "expression": "__return__.limit == limit and __return__.offset == offset",
+            "kind": "post"
+          },
+          {
+            "expression": "len(__return__.suggestions) <= limit",
+            "kind": "post"
+          },
+          {
+            "expression": "__return__.next_offset == (offset + limit if offset + limit < __return__.total_suggestions else None)",
+            "kind": "post"
+          },
+          {
+            "expression": "len(__return__.recent_mismatches) <= 5 and all(o.comparison_outcome == 'mismatch' for o in __return__.recent_mismatches)",
+            "kind": "post"
+          },
+          {
+            "expression": "len(__return__.unresolved_expectations) <= 5 and all(e.outcome is None for e in __return__.unresolved_expectations)",
+            "kind": "post"
+          },
+          {
+            "expression": "__return__.remaining_new_case_budget is None or __return__.remaining_new_case_budget >= 0",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/exploration.py:build_exploration_context",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/layout.py:create_or_load_manifest": {
+      "behavior": {
+        "fingerprint": "cc8e35d7e50ea37d341a8328340ed1d68c3fd40959f6293b7e48c744745e98ac",
+        "payload": [
+          {
+            "expression": "__return__[1].schema_version == 3",
+            "kind": "post"
+          },
+          {
+            "expression": "LEDGER_NAME in __return__[1].ledgers",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/layout.py:create_or_load_manifest",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/reporting.py:_latest_by_pair": {
+      "behavior": {
+        "fingerprint": "ee9ee41f2cb2bb0abb71832835b0392a9ce8bebe0d378130c6fb2cc4768c0f4a",
+        "payload": [
+          {
+            "expression": "set(__return__) == {(o.case_id, o.expectation_id) for o in observations}",
+            "kind": "post"
+          },
+          {
+            "expression": "all(o in observations and (o.case_id, o.expectation_id) == pair for pair, o in __return__.items())",
+            "kind": "post"
+          },
+          {
+            "expression": "all((o.created_at, o.id) <= (__return__[(o.case_id, o.expectation_id)].created_at, __return__[(o.case_id, o.expectation_id)].id) for o in observations)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/reporting.py:_latest_by_pair",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/reporting.py:coverage_report": {
+      "behavior": {
+        "fingerprint": "1ab7919cbb06c104d3159efe5d56e0d18eb993a32e8f386c998add3c51aa3c76",
+        "payload": [
+          {
+            "expression": "__return__.target_id == target_id",
+            "kind": "post"
+          },
+          {
+            "expression": "__return__.approved_mismatches + __return__.hypothesis_mismatches == __return__.latest_mismatches",
+            "kind": "post"
+          },
+          {
+            "expression": "all(count >= 0 for count in __return__.category_case_counts.values())",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/reporting.py:coverage_report",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/reporting.py:detect_regressions": {
+      "behavior": {
+        "fingerprint": "710f2d4a6e5907fe2e807c0d16fce5be9bc6a33fb5f0cf749e0abbcf70d9b1ce",
+        "payload": [
+          {
+            "expression": "__return__.target_id == target_id",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/reporting.py:detect_regressions",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ExpectationStore.conflicts_for": {
+      "behavior": {
+        "fingerprint": "ff2b0febde0eae6a8de418291caea2957f6f4e62b6431ea8b873623346bb4073",
+        "payload": [
+          {
+            "expression": "len(__return__) != 1",
+            "kind": "post"
+          },
+          {
+            "expression": "all(e.case_id == case_id and e.target_revision_id == target_revision_id for e in __return__)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ExpectationStore.conflicts_for",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ExpectationStore.current_for_case": {
+      "behavior": {
+        "fingerprint": "1ea5caee1b45565d23f1f3a31c45ef4943994c9d16769e0d9258466273c25406",
+        "payload": [
+          {
+            "expression": "all(e.case_id == case_id for e in __return__)",
+            "kind": "post"
+          },
+          {
+            "expression": "all(e.id not in {other.supersedes for other in __return__} for e in __return__)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ExpectationStore.current_for_case",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ExpectationStore.for_case": {
+      "behavior": {
+        "fingerprint": "71200e15cc0dc818a3e858dd0e70d3335a6c11e949735803a69e909dca0f9c0b",
+        "payload": [
+          {
+            "expression": "all(e.case_id == case_id for e in __return__)",
+            "kind": "post"
+          },
+          {
+            "expression": "target_revision_id is None or all(e.target_revision_id == target_revision_id for e in __return__)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ExpectationStore.for_case",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ExpectationStore.unresolved_for_case": {
+      "behavior": {
+        "fingerprint": "0a402513e4e34a0bf899d77a7049720d536ee2c39d0d604bb3fd781d4199cec1",
+        "payload": [
+          {
+            "expression": "all(e.case_id == case_id and e.outcome is None for e in __return__)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ExpectationStore.unresolved_for_case",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ReviewStore.finding_status": {
+      "behavior": {
+        "fingerprint": "568c56867ad416b98c0b59be3df8dea36c67b1617696e8cb2d9fa6e56ee5406b",
+        "payload": [
+          {
+            "expression": "__return__ in ('suspected', 'confirmed', 'rejected', 'duplicate', 'resolved', 'reopened')",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ReviewStore.finding_status",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ReviewStore.for_expectation": {
+      "behavior": {
+        "fingerprint": "dd8020acd4fcf3583676f762a7bd14a311f7b12b19f906386ae3d94c6437df20",
+        "payload": [
+          {
+            "expression": "all(r.subject_kind == 'expectation' and r.subject_id == expectation_id for r in __return__)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ReviewStore.for_expectation",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ReviewStore.for_finding": {
+      "behavior": {
+        "fingerprint": "b95814e753dc266d9c05b6be95ea2a6d9575d26bed060bcf7818b83ddb125a61",
+        "payload": [
+          {
+            "expression": "all(r.subject_kind == 'finding' and r.subject_id == finding_id for r in __return__)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ReviewStore.for_finding",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ReviewStore.latest_for_expectation": {
+      "behavior": {
+        "fingerprint": "d3d47700defd4c656c9b2f044ac7ad84ade2a0423dfb095d52893950613c9b9e",
+        "payload": [
+          {
+            "expression": "__return__ is None or (__return__.subject_kind == 'expectation' and __return__.subject_id == expectation_id)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ReviewStore.latest_for_expectation",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ReviewStore.latest_for_finding": {
+      "behavior": {
+        "fingerprint": "fb0b37f51710bf43bce3e820ff6c302e65cb57920f11f939302020ea2eb71788",
+        "payload": [
+          {
+            "expression": "__return__ is None or (__return__.subject_kind == 'finding' and __return__.subject_id == finding_id)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ReviewStore.latest_for_finding",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RunStore.observations_for_run": {
+      "behavior": {
+        "fingerprint": "22de521020930517e7b6737a35d6e3cb26405b2b97e00dd89b93c5a22b831fc2",
+        "payload": [
+          {
+            "expression": "all(item.run_id == run_id for item in __return__)",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RunStore.observations_for_run",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    }
+  }
+}

@@ -694,6 +694,11 @@ class ExpectationStore(RecordStore[Expectation]):
         case_id: str,
         target_revision_id: str | None = None,
     ) -> list[Expectation]:
+        """Return expectations for the case and optional target revision.
+
+        post: all(e.case_id == case_id for e in __return__)
+        post: target_revision_id is None or all(e.target_revision_id == target_revision_id for e in __return__)
+        """
         case = self.cases.get(case_id)
         if target_revision_id is not None:
             revision = self.revisions.get(target_revision_id)
@@ -716,6 +721,11 @@ class ExpectationStore(RecordStore[Expectation]):
         case_id: str,
         target_revision_id: str | None = None,
     ) -> list[Expectation]:
+        """Exclude expectations superseded within the filtered set.
+
+        post: all(e.case_id == case_id for e in __return__)
+        post: all(e.id not in {other.supersedes for other in __return__} for e in __return__)
+        """
         expectations = self.for_case(case_id, target_revision_id)
         superseded_ids = {
             expectation.supersedes
@@ -733,6 +743,11 @@ class ExpectationStore(RecordStore[Expectation]):
         case_id: str,
         target_revision_id: str,
     ) -> list[Expectation]:
+        """Return current expectations when their signatures conflict.
+
+        post: len(__return__) != 1
+        post: all(e.case_id == case_id and e.target_revision_id == target_revision_id for e in __return__)
+        """
         expectations = self.current_for_case(case_id, target_revision_id)
         signatures = {
             dumps_json(
@@ -757,6 +772,10 @@ class ExpectationStore(RecordStore[Expectation]):
         case_id: str,
         target_revision_id: str | None = None,
     ) -> list[Expectation]:
+        """Return current expectations without an outcome.
+
+        post: all(e.case_id == case_id and e.outcome is None for e in __return__)
+        """
         return [
             expectation
             for expectation in self.current_for_case(case_id, target_revision_id)
@@ -817,6 +836,10 @@ class ReviewStore(RecordStore[Review]):
             return self._write_locked(review, text)
 
     def for_expectation(self, expectation_id: str) -> list[Review]:
+        """Return reviews of the requested expectation.
+
+        post: all(r.subject_kind == 'expectation' and r.subject_id == expectation_id for r in __return__)
+        """
         self.expectations.get(expectation_id)
         return [
             review
@@ -826,10 +849,18 @@ class ReviewStore(RecordStore[Review]):
         ]
 
     def latest_for_expectation(self, expectation_id: str) -> Review | None:
+        """Return the matching review with the greatest ID, or None.
+
+        post: __return__ is None or (__return__.subject_kind == 'expectation' and __return__.subject_id == expectation_id)
+        """
         reviews = self.for_expectation(expectation_id)
         return max(reviews, key=lambda review: review.id) if reviews else None
 
     def for_finding(self, finding_id: str) -> list[Review]:
+        """Return reviews of the requested finding.
+
+        post: all(r.subject_kind == 'finding' and r.subject_id == finding_id for r in __return__)
+        """
         self.findings.get(finding_id)
         return [
             review
@@ -838,10 +869,18 @@ class ReviewStore(RecordStore[Review]):
         ]
 
     def latest_for_finding(self, finding_id: str) -> Review | None:
+        """Return the matching review with the greatest ID, or None.
+
+        post: __return__ is None or (__return__.subject_kind == 'finding' and __return__.subject_id == finding_id)
+        """
         reviews = self.for_finding(finding_id)
         return max(reviews, key=lambda review: review.id) if reviews else None
 
     def finding_status(self, finding_id: str) -> str:
+        """Return the status associated with the latest finding review.
+
+        post: __return__ in ('suspected', 'confirmed', 'rejected', 'duplicate', 'resolved', 'reopened')
+        """
         review = self.latest_for_finding(finding_id)
         if review is None:
             return "suspected"
@@ -984,6 +1023,10 @@ class RunStore(RecordStore[Run]):
             return self.events._write_locked(event, text)
 
     def observations_for_run(self, run_id: str) -> list[Observation]:
+        """Return observations belonging to the requested run.
+
+        post: all(item.run_id == run_id for item in __return__)
+        """
         return [item for item in self.observations.list() if item.run_id == run_id]
 
     def unfinished_case_expectations(self, run_id: str) -> list[CaseExpectation]:

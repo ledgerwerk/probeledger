@@ -52,6 +52,12 @@ class ExplorationContext:
 
 
 def _latest_by_case(observations: list[Observation]) -> dict[str, Observation]:
+    """Select a latest observation for every case.
+
+    post: set(__return__) == {o.case_id for o in observations}
+    post: all(o in observations and o.case_id == case_id for case_id, o in __return__.items())
+    post: all((o.created_at, o.id) <= (__return__[o.case_id].created_at, __return__[o.case_id].id) for o in observations)
+    """
     latest: dict[str, Observation] = {}
     for observation in sorted(
         observations, key=lambda item: (item.created_at, item.id)
@@ -69,7 +75,15 @@ def build_exploration_context(
     offset: int = 0,
     session_id: str | None = None,
 ) -> ExplorationContext:
-    """Return a stable page of category suggestions and compact prior evidence."""
+    """Return a stable page of category suggestions and compact prior evidence.
+
+    post: __return__.limit == limit and __return__.offset == offset
+    post: len(__return__.suggestions) <= limit
+    post: __return__.next_offset == (offset + limit if offset + limit < __return__.total_suggestions else None)
+    post: len(__return__.recent_mismatches) <= 5 and all(o.comparison_outcome == 'mismatch' for o in __return__.recent_mismatches)
+    post: len(__return__.unresolved_expectations) <= 5 and all(e.outcome is None for e in __return__.unresolved_expectations)
+    post: __return__.remaining_new_case_budget is None or __return__.remaining_new_case_budget >= 0
+    """
     if not 1 <= limit <= 100 or offset < 0:
         raise ValueError(
             "exploration pagination requires 1 <= limit <= 100 and offset >= 0"

@@ -97,7 +97,12 @@ def compare_expectation(
     expectation: Expectation,
     actual: Outcome,
 ) -> ComparisonStatus:
-    """Compare a completed target outcome with an independently stored oracle."""
+    """Compare a completed target outcome with an independently stored oracle.
+
+    post: __return__ in ('match', 'mismatch', 'unresolved')
+    post: (__return__ == 'unresolved') == (expectation.outcome is None)
+    post: expectation.outcome is None or isinstance(expectation.outcome, ReturnOutcome) == isinstance(actual, ReturnOutcome) or __return__ == 'mismatch'
+    """
     expected = expectation.outcome
     if expected is None:
         return "unresolved"

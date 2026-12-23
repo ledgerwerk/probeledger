@@ -119,7 +119,11 @@ def _check_existing_registration(manifest: LedgerProjectManifest) -> None:
 
 
 def create_or_load_manifest(root: Path) -> tuple[Path, LedgerProjectManifest]:
-    """Ensure an explicit project has a schema-3 manifest and registration."""
+    """Ensure an explicit project has a schema-3 manifest and registration.
+
+    post: __return__[1].schema_version == 3
+    post: LEDGER_NAME in __return__[1].ledgers
+    """
     requested_root = root.expanduser().resolve(strict=False)
     locator = ledgercore.locate_ledger_project(requested_root)
     if locator is not None and locator.is_legacy:
