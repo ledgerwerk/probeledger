@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=69", "wheel", "setuptools_scm[toml]>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probeledger"
+dynamic = ["version"]
+description = "Durable exploratory testing ledger"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  "ledgercore>=0.6.1,<0.7.0",
+  "typer",
+  "rich",
+  "pydantic>=2,<3",
+  "filelock>=3.16,<4",
+  "tomlkit>=0.13,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build",
+  "mypy",
+  "pytest",
+  "ruff",
+  "twine",
+]
+
+[project.scripts]
+probeledger = "probeledger.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["probeledger*"]
+
+[tool.setuptools.package-data]
+probeledger = ["py.typed", "resources/skills/probeledger/SKILL.md"]
+
+[tool.setuptools_scm]
+version_file = "probeledger/_version.py"
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config"
+testpaths = ["tests"]
+markers = [
+  "unit: isolated domain and utility tests",
+  "integration: tests spanning multiple components",
+  "cli: command-line interface tests",
+  "subprocess: tests that start child processes",
+  "slow: intentionally slower tests",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
