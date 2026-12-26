@@ -153,6 +153,12 @@ def root_options(
         help="Show the installed package version.",
     ),
 ) -> None:
+    """Initialize shared CLI state from the invocation options.
+
+    post: context.obj is _current_state
+    post: _current_state.root == root.expanduser()
+    post: _current_state.json_output == json_output
+    """
     del version
     global _current_state
     _current_state = CliState(root.expanduser(), json_output)
@@ -317,14 +323,20 @@ def _record_fields(project_uuid: str, kind: str) -> dict[str, Any]:
 @app.command()
 @_guard
 def init() -> None:
-    """Explicitly initialize the project and canonical storage mounts."""
+    """Explicitly initialize the project and canonical storage mounts.
+
+    raises: typer.Exit
+    """
     _emit("initialized", init_project(_state().root))
 
 
 @app.command()
 @_guard
 def status() -> None:
-    """Show project storage health without changing durable state."""
+    """Show project storage health without changing durable state.
+
+    raises: typer.Exit
+    """
     result = doctor(_state().root)
     _emit("status", result, exit_code=0 if result["ok"] else 2)
 
@@ -332,7 +344,10 @@ def status() -> None:
 @app.command("doctor")
 @_guard
 def doctor_command() -> None:
-    """Diagnose project registration, config and storage ownership."""
+    """Diagnose project registration, config and storage ownership.
+
+    raises: typer.Exit
+    """
     result = doctor(_state().root)
     _emit("doctor", result, exit_code=0 if result["ok"] else 2)
 
@@ -340,7 +355,10 @@ def doctor_command() -> None:
 @storage_app.command("where")
 @_guard
 def storage_where_command() -> None:
-    """Print canonical manifest, config, data and cache paths."""
+    """Print canonical manifest, config, data and cache paths.
+
+    raises: typer.Exit
+    """
     _emit("storage", storage_where(_state().root))
 
 
@@ -352,7 +370,10 @@ def storage_set_data_command(
         "local", "--scope", help="Only local overrides are supported."
     ),
 ) -> None:
-    """Set a checkout-local external data root without moving records."""
+    """Set a checkout-local external data root without moving records.
+
+    raises: typer.Exit
+    """
     if scope != "local":
         raise ValueError("only --scope local is supported")
     _emit("storage", storage_set_data(_state().root, path))
@@ -370,7 +391,10 @@ def target_add(
     working_directory: str = typer.Option(".", "--working-directory"),
     timeout: float = typer.Option(10.0, "--timeout", min=0.01),
 ) -> None:
-    """Register a trusted Python callable and its initial execution revision."""
+    """Register a trusted Python callable and its initial execution revision.
+
+    raises: typer.Exit
+    """
     project_root, project_uuid, data_root = _open_project()
     targets = TargetStore(data_root, project_uuid)
     target_id = new_record_id("target")
@@ -412,7 +436,10 @@ def target_revise(
     working_directory: str | None = typer.Option(None, "--working-directory"),
     timeout: float | None = typer.Option(None, "--timeout", min=0.01),
 ) -> None:
-    """Create and activate a new execution-configuration revision."""
+    """Create and activate a new execution-configuration revision.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     targets = TargetStore(data_root, project_uuid)
     target = _find_target(targets, selector)
@@ -448,7 +475,10 @@ def target_revise(
 @target_app.command("list")
 @_guard
 def target_list() -> None:
-    """List registered targets and their active revisions."""
+    """List registered targets and their active revisions.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     store = TargetStore(data_root, project_uuid)
     rows = [
@@ -461,7 +491,10 @@ def target_list() -> None:
 @target_app.command("show")
 @_guard
 def target_show(selector: str) -> None:
-    """Show one target and its revision history."""
+    """Show one target and its revision history.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     store = TargetStore(data_root, project_uuid)
     target = _find_target(store, selector)
@@ -486,7 +519,10 @@ def category_add(
     priority: int = typer.Option(0, "--priority", min=0),
     boundaries_file: Path | None = typer.Option(None, "--boundaries-file"),
 ) -> None:
-    """Declare a manually-authored category and representative boundaries."""
+    """Declare a manually-authored category and representative boundaries.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     targets = TargetStore(data_root, project_uuid)
     target = _find_target(targets, target_selector)
@@ -516,7 +552,10 @@ def category_add(
 @category_app.command("list")
 @_guard
 def category_list(target_selector: str) -> None:
-    """List categories with their latest append-only status."""
+    """List categories with their latest append-only status.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     targets = TargetStore(data_root, project_uuid)
     target = _find_target(targets, target_selector)
@@ -531,7 +570,10 @@ def category_list(target_selector: str) -> None:
 @category_app.command("defer")
 @_guard
 def category_defer(category_id: str, reason: str) -> None:
-    """Append a deferred status event with an explicit reason."""
+    """Append a deferred status event with an explicit reason.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     store = CategoryStore(data_root, project_uuid)
     event = CategoryEvent.model_validate(
@@ -552,7 +594,10 @@ def session_start(
     purpose: str = typer.Option(..., "--purpose"),
     budget: int = typer.Option(20, "--budget", min=1),
 ) -> None:
-    """Start a bounded exploration session for one target."""
+    """Start a bounded exploration session for one target.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     targets = TargetStore(data_root, project_uuid)
     target = _find_target(targets, target_selector)
@@ -572,7 +617,10 @@ def session_start(
 @session_app.command("show")
 @_guard
 def session_show(session_id: str) -> None:
-    """Show a session and its append-only decision history."""
+    """Show a session and its append-only decision history.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     store = SessionStore(data_root, project_uuid)
     session = store.get(session_id)
@@ -589,7 +637,10 @@ def session_show(session_id: str) -> None:
 @session_app.command("finish")
 @_guard
 def session_finish(session_id: str, reason: str) -> None:
-    """Finish an open session with a durable stop reason."""
+    """Finish an open session with a durable stop reason.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     event = SessionEvent.model_validate(
         {
@@ -610,7 +661,10 @@ def explore_next(
     offset: int = typer.Option(0, "--offset", min=0),
     session_id: str | None = typer.Option(None, "--session"),
 ) -> None:
-    """Return deterministic category suggestions and compact prior evidence."""
+    """Return deterministic category suggestions and compact prior evidence.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     target = _find_target(TargetStore(data_root, project_uuid), target_selector)
     context = build_exploration_context(
@@ -631,7 +685,10 @@ def explore_context(
     limit: int = typer.Option(10, "--limit", min=1, max=100),
     session_id: str | None = typer.Option(None, "--session"),
 ) -> None:
-    """Show compact exploration context for a target."""
+    """Show compact exploration context for a target.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     target = _find_target(TargetStore(data_root, project_uuid), target_selector)
     context = build_exploration_context(
@@ -668,7 +725,10 @@ def case_lookup(
         ..., "--file", help="JSON invocation file, or - for stdin."
     ),
 ) -> None:
-    """Find an exact typed invocation already registered for a target."""
+    """Find an exact typed invocation already registered for a target.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     target = _find_target(TargetStore(data_root, project_uuid), target_selector)
     payload = _read_json(file)
@@ -687,7 +747,10 @@ def case_add(
     target_selector: str,
     file: Path = typer.Option(..., "--file", help="Case JSON file, or - for stdin."),
 ) -> None:
-    """Register one case without executing the target."""
+    """Register one case without executing the target.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     target = _find_target(TargetStore(data_root, project_uuid), target_selector)
     payload = _read_json(file)
@@ -707,7 +770,10 @@ def case_add_many(
         ..., "--file", help="JSON array or an object with cases, or -."
     ),
 ) -> None:
-    """Preflight and register a batch of cases."""
+    """Preflight and register a batch of cases.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     target = _find_target(TargetStore(data_root, project_uuid), target_selector)
     payload = _read_json(file)
@@ -734,7 +800,10 @@ def case_list(
     limit: int = typer.Option(50, "--limit", min=1, max=500),
     offset: int = typer.Option(0, "--offset", min=0),
 ) -> None:
-    """List cases in stable ID order with bounded pagination."""
+    """List cases in stable ID order with bounded pagination.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     target = _find_target(TargetStore(data_root, project_uuid), target_selector)
     rows, total = CaseStore(data_root, project_uuid).page_for_target(
@@ -746,7 +815,10 @@ def case_list(
 @case_app.command("show")
 @_guard
 def case_show(case_id: str) -> None:
-    """Show an input, all current expectations and its observations."""
+    """Show an input, all current expectations and its observations.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     case = CaseStore(data_root, project_uuid).get(case_id)
     expectations = ExpectationStore(data_root, project_uuid).for_case(case.id)
@@ -769,7 +841,10 @@ def expectation_propose(
         ..., "--file", help="Expectation JSON file, or - for stdin."
     ),
 ) -> None:
-    """Persist an independently reasoned expectation before execution."""
+    """Persist an independently reasoned expectation before execution.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     payload = _read_json(file)
     if not isinstance(payload, dict):
@@ -804,7 +879,10 @@ def expectation_review(
     reason: str = typer.Option(..., "--reason"),
     reviewer: str = typer.Option(..., "--reviewer", help="Explicit reviewer identity."),
 ) -> None:
-    """Append an expectation approval or rejection by an explicit reviewer."""
+    """Append an expectation approval or rejection by an explicit reviewer.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     review = Review.model_validate(
         {
@@ -828,7 +906,10 @@ def run_group_help(
     pending: bool = typer.Option(False, "--pending"),
     limit: int = typer.Option(50, "--limit", min=1, max=500),
 ) -> None:
-    """Run stored expectations against the active target revision."""
+    """Show run command guidance when no run subcommand is selected.
+
+    raises: typer.Exit
+    """
     if context.invoked_subcommand is None:
         if target_selector is None:
             raise ValueError("run requires --target when no subcommand is given")
@@ -843,7 +924,10 @@ def run_execute(
     pending: bool = typer.Option(False, "--pending"),
     limit: int = typer.Option(50, "--limit", min=1, max=500),
 ) -> None:
-    """Execute cases with current expectations and persist all observations."""
+    """Execute cases with current expectations and persist all observations.
+
+    raises: typer.Exit
+    """
     project_root, project_uuid, data_root = _open_project()
     targets = TargetStore(data_root, project_uuid)
     target = _find_target(targets, target_selector)
@@ -987,7 +1071,10 @@ def run_execute(
 @run_app.command("show")
 @_guard
 def run_show(run_id: str) -> None:
-    """Show a run intent, final status and immutable observations."""
+    """Show a run intent, final status and immutable observations.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     store = RunStore(data_root, project_uuid)
     run = store.get(run_id)
@@ -1004,7 +1091,10 @@ def run_show(run_id: str) -> None:
 @observation_app.command("list")
 @_guard
 def observation_list(case_id: str) -> None:
-    """List all historical observations for one case."""
+    """List all historical observations for one case.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     CaseStore(data_root, project_uuid).get(case_id)
     observations = [
@@ -1024,7 +1114,10 @@ def finding_create(
     suspected_root_cause: str = typer.Option("", "--suspected-root-cause"),
     minimized_case_id: str | None = typer.Option(None, "--minimized-case"),
 ) -> None:
-    """Record a suspected discrepancy without asserting it is a defect."""
+    """Record a suspected discrepancy without asserting it is a defect.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     finding = Finding.model_validate(
         {
@@ -1043,7 +1136,10 @@ def finding_create(
 def finding_list(
     status_filter: str | None = typer.Option(None, "--status"),
 ) -> None:
-    """List suspected findings and their latest reviewed statuses."""
+    """List suspected findings and their latest reviewed statuses.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     findings = FindingStore(data_root, project_uuid).list()
     reviews = ReviewStore(data_root, project_uuid)
@@ -1063,7 +1159,10 @@ def finding_review(
     reason: str = typer.Option(..., "--reason"),
     reviewer: str = typer.Option(..., "--reviewer"),
 ) -> None:
-    """Append a reviewed finding transition using an explicit reviewer identity."""
+    """Append a reviewed finding transition using an explicit reviewer identity.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     review = Review.model_validate(
         {
@@ -1081,7 +1180,10 @@ def finding_review(
 @coverage_app.command("report")
 @_guard
 def coverage_report_command(target_selector: str) -> None:
-    """Summarize current and stale category/evidence coverage."""
+    """Summarize current and stale category/evidence coverage.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     target = _find_target(TargetStore(data_root, project_uuid), target_selector)
     _emit("coverage-report", coverage_report(data_root, project_uuid, target.id))
@@ -1090,7 +1192,10 @@ def coverage_report_command(target_selector: str) -> None:
 @app.command("regression")
 @_guard
 def regression_run(target_selector: str) -> None:
-    """Report regressions only for currently approved expectations."""
+    """Report regressions only for currently approved expectations.
+
+    raises: typer.Exit
+    """
     _, project_uuid, data_root = _open_project()
     target = _find_target(TargetStore(data_root, project_uuid), target_selector)
     report = detect_regressions(data_root, project_uuid, target.id)
@@ -1104,7 +1209,10 @@ def export_command(
     format_name: str = typer.Option("json", "--format"),
     output: Path | None = typer.Option(None, "--output"),
 ) -> None:
-    """Export approved current-revision expectations as reproducible JSON fixtures."""
+    """Export approved current-revision expectations as reproducible JSON fixtures.
+
+    raises: typer.Exit
+    """
     if format_name != "json":
         raise ValueError("only --format json is supported")
     _, project_uuid, data_root = _open_project()
@@ -1126,7 +1234,10 @@ def skill_show(
         ..., help="Use 'show' to print the packaged harness skill."
     ),
 ) -> None:
-    """Print the packaged ProbeLedger harness skill."""
+    """Print the packaged ProbeLedger harness skill.
+
+    raises: typer.Exit
+    """
     if action != "show":
         raise ValueError("the only supported skill action is 'show'")
     text = (
@@ -1138,7 +1249,10 @@ def skill_show(
 
 
 def main() -> None:
-    """Console-script entry point with stable usage-error handling."""
+    """Run the CLI application and propagate its terminal exit behavior.
+
+    raises: SystemExit
+    """
     global _current_state
     _current_state = None
     try:

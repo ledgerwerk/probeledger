@@ -49,7 +49,11 @@ def _validate_registration(project: Any) -> None:
 
 
 def load_layout(start: Path) -> ledgercore.ResolvedLedgerLayout:
-    """Resolve an existing registered ProbeLedger project without writing."""
+    """Resolve an existing valid ProbeLedger project layout.
+
+    raises: ProjectError
+    post: isinstance(__return__, ledgercore.ResolvedLedgerLayout)
+    """
     try:
         locator = ledgercore.locate_ledger_project(start)
         if locator is not None and locator.manifest_path.is_symlink():

@@ -17,6 +17,11 @@ ComparisonStatus = Literal["match", "mismatch", "unresolved"]
 
 
 def _typed_equal(left: object, right: object) -> bool:
+    """Compare values without equating different Python types.
+
+    post: type(left) is type(right) or __return__ is False
+    post: not isinstance(left, list) or not isinstance(right, list) or type(left) is not type(right) or len(left) == len(right) or __return__ is False
+    """
     if type(left) is not type(right):
         return False
     if isinstance(left, list) and isinstance(right, list):
@@ -32,6 +37,12 @@ def _typed_equal(left: object, right: object) -> bool:
 
 
 def _normalize_whitespace(value: str, comparator: Comparator) -> str:
+    """Apply the comparator's whitespace policy to a string.
+
+    post: comparator.whitespace_policy != 'trim' or __return__ == value.strip()
+    post: comparator.whitespace_policy != 'collapse' or __return__ == ' '.join(value.split())
+    post: comparator.whitespace_policy in ('trim', 'collapse') or __return__ == value
+    """
     if comparator.whitespace_policy == "trim":
         return value.strip()
     if comparator.whitespace_policy == "collapse":
@@ -44,6 +55,10 @@ def _return_matches(
     actual: ReturnOutcome,
     comparator: Comparator,
 ) -> bool:
+    """Compare return outcomes using the configured comparator.
+
+    post: comparator.kind != 'numeric_tolerance' or (type(expected.value) in (int, float) and type(actual.value) in (int, float)) or __return__ is False
+    """
     if comparator.kind == "numeric_tolerance":
         expected_value = expected.value
         actual_value = actual.value
@@ -82,6 +97,12 @@ def _exception_matches(
     actual: ExceptionOutcome,
     comparator: Comparator,
 ) -> bool:
+    """Compare exception types and any expected message.
+
+    post: expected.exception_type == actual.exception_type or __return__ is False
+    post: expected.exception_type != actual.exception_type or expected.message is not None or __return__ is True
+    post: expected.message is None or actual.message is not None or __return__ is False
+    """
     if expected.exception_type != actual.exception_type:
         return False
     if expected.message is None:

@@ -1,22 +1,797 @@
 {
   "mode": "names",
   "protect_signatures": false,
-  "schema_version": 2,
+  "schema_version": 3,
   "symbols": {
-    "probeledger/comparison.py:compare_expectation": {
+    "examples/sample_target.py:convert": {
       "behavior": {
-        "fingerprint": "f7723feea1f06ff17db70ab203e4e1b8e17aaebdb7836c5641a3dd19bc9e04a8",
+        "fingerprint": "7ecefd8e0fd0a11d0f7d2ed646065899c889763a0e870b2e1cd55b80a4c46b31",
         "payload": [
           {
-            "expression": "__return__ in ('match', 'mismatch', 'unresolved')",
+            "expression": "Expression(body=Name(id='TypeError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='OverflowError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Dict(keys=[Constant(value=0), Constant(value=1), Constant(value=2), Constant(value=3), Constant(value=4), Constant(value=5)], values=[Constant(value='zero'), Constant(value='one'), Constant(value='two'), Constant(value='three'), Constant(value='four'), Constant(value='five')]), attr='get', ctx=Load()), args=[Call(func=Name(id='int', ctx=Load()), args=[Name(id='value', ctx=Load())]), Call(func=Name(id='str', ctx=Load()), args=[Call(func=Name(id='int', ctx=Load()), args=[Name(id='value', ctx=Load())])])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "examples/sample_target.py:convert",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/_worker.py:main": {
+      "behavior": {
+        "fingerprint": "0ccac33021fcd38d7c8586b01587e29baccc4ea8e9b71f26055a326c8e1dd86b",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value=0), Constant(value=2)], ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "(__return__ == 'unresolved') == (expectation.outcome is None)",
+            "expression": "Expression(body=Compare(left=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Constant(value=2)]), ops=[Eq()], comparators=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Attribute(value=Name(id='sys', ctx=Load()), attr='argv', ctx=Load())]), ops=[NotEq()], comparators=[Constant(value=3)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/_worker.py:main",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:case_add": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:case_add",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:case_add_many": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:case_add_many",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:case_list": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:case_list",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:case_lookup": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:case_lookup",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:case_show": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:case_show",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:category_add": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:category_add",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:category_defer": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:category_defer",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:category_list": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:category_list",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:coverage_report_command": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:coverage_report_command",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:doctor_command": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:doctor_command",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:expectation_propose": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:expectation_propose",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:expectation_review": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:expectation_review",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:explore_context": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:explore_context",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:explore_next": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:explore_next",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:export_command": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:export_command",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:finding_create": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:finding_create",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:finding_list": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:finding_list",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:finding_review": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:finding_review",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:init": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:init",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:main": {
+      "behavior": {
+        "fingerprint": "4078f71df1714aee595cef1236d3d75fb3a6e92517e7f486fa36d9dbf57764d5",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='SystemExit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:main",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:observation_list": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:observation_list",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:regression_run": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:regression_run",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:root_options": {
+      "behavior": {
+        "fingerprint": "de015abf2678b5d6571d584427a45ae2fee1f8a68ff97bc1fc9001d5e4932c2d",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='context', ctx=Load()), attr='obj', ctx=Load()), ops=[Is()], comparators=[Name(id='_current_state', ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "expectation.outcome is None or isinstance(expectation.outcome, ReturnOutcome) == isinstance(actual, ReturnOutcome) or __return__ == 'mismatch'",
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='_current_state', ctx=Load()), attr='root', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Name(id='root', ctx=Load()), attr='expanduser', ctx=Load()))]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='_current_state', ctx=Load()), attr='json_output', ctx=Load()), ops=[Eq()], comparators=[Name(id='json_output', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:root_options",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:run_execute": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:run_execute",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:run_group_help": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:run_group_help",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:run_show": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:run_show",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:session_finish": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:session_finish",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:session_show": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:session_show",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:session_start": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:session_start",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:skill_show": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:skill_show",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:status": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:status",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:storage_set_data_command": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:storage_set_data_command",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:storage_where_command": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:storage_where_command",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:target_add": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:target_add",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:target_list": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:target_list",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:target_revise": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:target_revise",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/cli.py:target_show": {
+      "behavior": {
+        "fingerprint": "866786743e10d2ed54003f0f6d78ef682f4c136f6ce633de94900aae5612a7eb",
+        "payload": [
+          {
+            "expression": "Expression(body=Attribute(value=Name(id='typer', ctx=Load()), attr='Exit', ctx=Load()))",
+            "kind": "raises"
+          }
+        ]
+      },
+      "definition": "probeledger/cli.py:target_show",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/comparison.py:_exception_matches": {
+      "behavior": {
+        "fingerprint": "2b236e0c28a13cdff4191d11dc5d2c07122b26a422b0cb64ea2bd7cda8e19ee7",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='expected', ctx=Load()), attr='exception_type', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='actual', ctx=Load()), attr='exception_type', ctx=Load())]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='expected', ctx=Load()), attr='exception_type', ctx=Load()), ops=[NotEq()], comparators=[Attribute(value=Name(id='actual', ctx=Load()), attr='exception_type', ctx=Load())]), Compare(left=Attribute(value=Name(id='expected', ctx=Load()), attr='message', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=True)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='expected', ctx=Load()), attr='message', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Compare(left=Attribute(value=Name(id='actual', ctx=Load()), attr='message', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/comparison.py:_exception_matches",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/comparison.py:_normalize_whitespace": {
+      "behavior": {
+        "fingerprint": "b88688a7805618dad255e8ee6fe9fa0caaef8200d02edaeb8cfd4b7675b2b770",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='comparator', ctx=Load()), attr='whitespace_policy', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='trim')]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='strip', ctx=Load()))])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='comparator', ctx=Load()), attr='whitespace_policy', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='collapse')]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Constant(value=' '), attr='join', ctx=Load()), args=[Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='split', ctx=Load()))])])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='comparator', ctx=Load()), attr='whitespace_policy', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='trim'), Constant(value='collapse')], ctx=Load())]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/comparison.py:_normalize_whitespace",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/comparison.py:_return_matches": {
+      "behavior": {
+        "fingerprint": "23485737c0c7173ea147d3d5ad132c301bc49a585642c2833d8ad52f54beb387",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='comparator', ctx=Load()), attr='kind', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='numeric_tolerance')]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Attribute(value=Name(id='expected', ctx=Load()), attr='value', ctx=Load())]), ops=[In()], comparators=[Tuple(elts=[Name(id='int', ctx=Load()), Name(id='float', ctx=Load())], ctx=Load())]), Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Attribute(value=Name(id='actual', ctx=Load()), attr='value', ctx=Load())]), ops=[In()], comparators=[Tuple(elts=[Name(id='int', ctx=Load()), Name(id='float', ctx=Load())], ctx=Load())])]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/comparison.py:_return_matches",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/comparison.py:_typed_equal": {
+      "behavior": {
+        "fingerprint": "170d1af897d04fb25392e01b8338a3621dc95f5900f8f0e253a4b037a6019cb2",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='left', ctx=Load())]), ops=[Is()], comparators=[Call(func=Name(id='type', ctx=Load()), args=[Name(id='right', ctx=Load())])]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='left', ctx=Load()), Name(id='list', ctx=Load())])), UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='right', ctx=Load()), Name(id='list', ctx=Load())])), Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='left', ctx=Load())]), ops=[IsNot()], comparators=[Call(func=Name(id='type', ctx=Load()), args=[Name(id='right', ctx=Load())])]), Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='left', ctx=Load())]), ops=[Eq()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='right', ctx=Load())])]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/comparison.py:_typed_equal",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/comparison.py:compare_expectation": {
+      "behavior": {
+        "fingerprint": "f4a2f68a925b35566200adeccc67f23b52d88e00329fdebbf294c29c1b5087e5",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='match'), Constant(value='mismatch'), Constant(value='unresolved')], ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Constant(value='unresolved')]), ops=[Eq()], comparators=[Compare(left=Attribute(value=Name(id='expectation', ctx=Load()), attr='outcome', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='expectation', ctx=Load()), attr='outcome', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Compare(left=Call(func=Name(id='isinstance', ctx=Load()), args=[Attribute(value=Name(id='expectation', ctx=Load()), attr='outcome', ctx=Load()), Name(id='ReturnOutcome', ctx=Load())]), ops=[Eq()], comparators=[Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='actual', ctx=Load()), Name(id='ReturnOutcome', ctx=Load())])]), Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Constant(value='mismatch')])]))",
             "kind": "post"
           }
         ]
@@ -30,10 +805,10 @@
     },
     "probeledger/config.py:initialize_config": {
       "behavior": {
-        "fingerprint": "c2e1a7bb799f7fd0d7b4df789108e1df3253866ccf137e433669acf98c792ba4",
+        "fingerprint": "b0bf20867715bee7a8dfad994d6dd159c7d9e7af686987b89a01598054078073",
         "payload": [
           {
-            "expression": "__return__.schema_version == 1",
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='schema_version', ctx=Load()), ops=[Eq()], comparators=[Constant(value=1)]))",
             "kind": "post"
           }
         ]
@@ -47,10 +822,10 @@
     },
     "probeledger/config.py:load_config": {
       "behavior": {
-        "fingerprint": "c2e1a7bb799f7fd0d7b4df789108e1df3253866ccf137e433669acf98c792ba4",
+        "fingerprint": "b0bf20867715bee7a8dfad994d6dd159c7d9e7af686987b89a01598054078073",
         "payload": [
           {
-            "expression": "__return__.schema_version == 1",
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='schema_version', ctx=Load()), ops=[Eq()], comparators=[Constant(value=1)]))",
             "kind": "post"
           }
         ]
@@ -64,14 +839,14 @@
     },
     "probeledger/execution.py:_decode_output": {
       "behavior": {
-        "fingerprint": "6955e104db7cac8cf83ef903f0a14d767d322470e06108abf2425ad441779e7f",
+        "fingerprint": "a04454ff032bbc1e5b65e57e47d89faeee4bec9fc01241067ee4f3f8b2455e3e",
         "payload": [
           {
-            "expression": "len(__return__[0].encode('utf-8')) <= MAX_OUTPUT_BYTES",
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), attr='encode', ctx=Load()), args=[Constant(value='utf-8')])]), ops=[LtE()], comparators=[Name(id='MAX_OUTPUT_BYTES', ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "__return__[1] == (len(raw.decode('utf-8', errors='replace').encode('utf-8')) > MAX_OUTPUT_BYTES)",
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=1), ctx=Load()), ops=[Eq()], comparators=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Attribute(value=Call(func=Attribute(value=Name(id='raw', ctx=Load()), attr='decode', ctx=Load()), args=[Constant(value='utf-8')], keywords=[keyword(arg='errors', value=Constant(value='replace'))]), attr='encode', ctx=Load()), args=[Constant(value='utf-8')])]), ops=[Gt()], comparators=[Name(id='MAX_OUTPUT_BYTES', ctx=Load())])]))",
             "kind": "post"
           }
         ]
@@ -85,18 +860,18 @@
     },
     "probeledger/execution.py:_decode_protocol_result": {
       "behavior": {
-        "fingerprint": "1f591b6b55140732c856036030acda1499ba6baeb3ca4e441608a461486e5c6f",
+        "fingerprint": "cffcf7c8b7eb91f2a8a4db9e2000327e5d6da0194a1ff66b412173afd2ae24c3",
         "payload": [
           {
-            "expression": "__return__[0] in ('completed', 'execution_error')",
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='completed'), Constant(value='execution_error')], ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "(__return__[0] == 'completed') == (__return__[1] is not None and __return__[2] is None)",
+            "expression": "Expression(body=Compare(left=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), ops=[Eq()], comparators=[Constant(value='completed')]), ops=[Eq()], comparators=[BoolOp(op=And(), values=[Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=1), ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)]), Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=2), ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])])]))",
             "kind": "post"
           },
           {
-            "expression": "__return__[0] != 'execution_error' or (__return__[1] is None and __return__[2] in ('invalid_protocol', 'import_error', 'unsupported_return', 'invalid_request'))",
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), ops=[NotEq()], comparators=[Constant(value='execution_error')]), BoolOp(op=And(), values=[Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=1), ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=2), ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='invalid_protocol'), Constant(value='import_error'), Constant(value='unsupported_return'), Constant(value='invalid_request')], ctx=Load())])])]))",
             "kind": "post"
           }
         ]
@@ -110,14 +885,14 @@
     },
     "probeledger/execution.py:_unique_object": {
       "behavior": {
-        "fingerprint": "5aa3d26a4e6905e14e919b27b1e657ca85a43c78bf2aecb2c7382611f3eea0b3",
+        "fingerprint": "0bd4d095e946fbe99fce0cca9bbb67bb0a8600925ae8aa2f8cbd3a4528b5fae7",
         "payload": [
           {
-            "expression": "set(__return__) == {key for key, value in pairs}",
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), ops=[Eq()], comparators=[SetComp(elt=Name(id='key', ctx=Load()), generators=[comprehension(target=Tuple(elts=[Name(id='key', ctx=Store()), Name(id='value', ctx=Store())], ctx=Store()), iter=Name(id='pairs', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           },
           {
-            "expression": "all(__return__[key] is value for key, value in pairs)",
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Name(id='key', ctx=Load()), ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]), generators=[comprehension(target=Tuple(elts=[Name(id='key', ctx=Store()), Name(id='value', ctx=Store())], ctx=Store()), iter=Name(id='pairs', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -129,20 +904,65 @@
       },
       "signature": null
     },
-    "probeledger/exploration.py:_latest_by_case": {
+    "probeledger/execution.py:run_callable": {
       "behavior": {
-        "fingerprint": "63d7da07a5bfc928474903dc0d6734fec17ff86f5bb64c1244c954c81a7deca0",
+        "fingerprint": "a941f0aebc832c381b49a35514194a2b319b4b702b6b942a6ae55179b330be2a",
         "payload": [
           {
-            "expression": "set(__return__) == {o.case_id for o in observations}",
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='RuntimeError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='status', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='completed'), Constant(value='timeout'), Constant(value='execution_error')], ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "all(o in observations and o.case_id == case_id for case_id, o in __return__.items())",
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='duration_seconds', ctx=Load()), ops=[GtE()], comparators=[Constant(value=0)]))",
             "kind": "post"
           },
           {
-            "expression": "all((o.created_at, o.id) <= (__return__[o.case_id].created_at, __return__[o.case_id].id) for o in observations)",
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='__return__', ctx=Load()), attr='stdout', ctx=Load()), attr='encode', ctx=Load()), args=[Constant(value='utf-8')])]), ops=[LtE()], comparators=[Name(id='MAX_OUTPUT_BYTES', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Attribute(value=Attribute(value=Name(id='__return__', ctx=Load()), attr='stderr', ctx=Load()), attr='encode', ctx=Load()), args=[Constant(value='utf-8')])]), ops=[LtE()], comparators=[Name(id='MAX_OUTPUT_BYTES', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='status', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='completed')]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='actual', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='status', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='timeout')]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='actual', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/execution.py:run_callable",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/exploration.py:_latest_by_case": {
+      "behavior": {
+        "fingerprint": "330bf353428a551d44817eafe3a75b9f7d8eb5cf6d5eacceb200c89b7956e7ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), ops=[Eq()], comparators=[SetComp(elt=Attribute(value=Name(id='o', ctx=Load()), attr='case_id', ctx=Load()), generators=[comprehension(target=Name(id='o', ctx=Store()), iter=Name(id='observations', ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Name(id='o', ctx=Load()), ops=[In()], comparators=[Name(id='observations', ctx=Load())]), Compare(left=Attribute(value=Name(id='o', ctx=Load()), attr='case_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='case_id', ctx=Load())])]), generators=[comprehension(target=Tuple(elts=[Name(id='case_id', ctx=Store()), Name(id='o', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='items', ctx=Load())), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Tuple(elts=[Attribute(value=Name(id='o', ctx=Load()), attr='created_at', ctx=Load()), Attribute(value=Name(id='o', ctx=Load()), attr='id', ctx=Load())], ctx=Load()), ops=[LtE()], comparators=[Tuple(elts=[Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Attribute(value=Name(id='o', ctx=Load()), attr='case_id', ctx=Load()), ctx=Load()), attr='created_at', ctx=Load()), Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Attribute(value=Name(id='o', ctx=Load()), attr='case_id', ctx=Load()), ctx=Load()), attr='id', ctx=Load())], ctx=Load())]), generators=[comprehension(target=Name(id='o', ctx=Store()), iter=Name(id='observations', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -156,30 +976,30 @@
     },
     "probeledger/exploration.py:build_exploration_context": {
       "behavior": {
-        "fingerprint": "0343819bde5150624e8b9d5124e838bb7da4014b7bbbf2c123723aefb235685c",
+        "fingerprint": "3e6e4d63f32cd70718bc001c1fa6a741fbaebc55ee5f68e4d6da4480e3721391",
         "payload": [
           {
-            "expression": "__return__.limit == limit and __return__.offset == offset",
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='limit', ctx=Load()), ops=[Eq()], comparators=[Name(id='limit', ctx=Load())]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='offset', ctx=Load()), ops=[Eq()], comparators=[Name(id='offset', ctx=Load())])]))",
             "kind": "post"
           },
           {
-            "expression": "len(__return__.suggestions) <= limit",
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Attribute(value=Name(id='__return__', ctx=Load()), attr='suggestions', ctx=Load())]), ops=[LtE()], comparators=[Name(id='limit', ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "__return__.next_offset == (offset + limit if offset + limit < __return__.total_suggestions else None)",
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='next_offset', ctx=Load()), ops=[Eq()], comparators=[IfExp(test=Compare(left=BinOp(left=Name(id='offset', ctx=Load()), op=Add(), right=Name(id='limit', ctx=Load())), ops=[Lt()], comparators=[Attribute(value=Name(id='__return__', ctx=Load()), attr='total_suggestions', ctx=Load())]), body=BinOp(left=Name(id='offset', ctx=Load()), op=Add(), right=Name(id='limit', ctx=Load())), orelse=Constant(value=None))]))",
             "kind": "post"
           },
           {
-            "expression": "len(__return__.recent_mismatches) <= 5 and all(o.comparison_outcome == 'mismatch' for o in __return__.recent_mismatches)",
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Attribute(value=Name(id='__return__', ctx=Load()), attr='recent_mismatches', ctx=Load())]), ops=[LtE()], comparators=[Constant(value=5)]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='o', ctx=Load()), attr='comparison_outcome', ctx=Load()), ops=[Eq()], comparators=[Constant(value='mismatch')]), generators=[comprehension(target=Name(id='o', ctx=Store()), iter=Attribute(value=Name(id='__return__', ctx=Load()), attr='recent_mismatches', ctx=Load()), is_async=0)])])]))",
             "kind": "post"
           },
           {
-            "expression": "len(__return__.unresolved_expectations) <= 5 and all(e.outcome is None for e in __return__.unresolved_expectations)",
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Attribute(value=Name(id='__return__', ctx=Load()), attr='unresolved_expectations', ctx=Load())]), ops=[LtE()], comparators=[Constant(value=5)]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='outcome', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), generators=[comprehension(target=Name(id='e', ctx=Store()), iter=Attribute(value=Name(id='__return__', ctx=Load()), attr='unresolved_expectations', ctx=Load()), is_async=0)])])]))",
             "kind": "post"
           },
           {
-            "expression": "__return__.remaining_new_case_budget is None or __return__.remaining_new_case_budget >= 0",
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='remaining_new_case_budget', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='remaining_new_case_budget', ctx=Load()), ops=[GtE()], comparators=[Constant(value=0)])]))",
             "kind": "post"
           }
         ]
@@ -191,16 +1011,142 @@
       },
       "signature": null
     },
-    "probeledger/layout.py:create_or_load_manifest": {
+    "probeledger/fingerprints.py:canonical_invocation": {
       "behavior": {
-        "fingerprint": "cc8e35d7e50ea37d341a8328340ed1d68c3fd40959f6293b7e48c744745e98ac",
+        "fingerprint": "ecbdb5508206de6c5f0f2bdb443a1c182dece6f806a76ae731f6f8e3ba8947c0",
         "payload": [
           {
-            "expression": "__return__[1].schema_version == 3",
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Name(id='ledgercore', ctx=Load()), attr='canonical_json', ctx=Load()), args=[Dict(keys=[Constant(value='args'), Constant(value='kwargs')], values=[Name(id='args', ctx=Load()), Name(id='kwargs', ctx=Load())])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/fingerprints.py:canonical_invocation",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/fingerprints.py:global_reference": {
+      "behavior": {
+        "fingerprint": "3fb9b7d4a5ef3a334f1d7dcc164e5f6d15cb9f4d09310cbcc966c4ada560ef9a",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[JoinedStr(values=[FormattedValue(value=Name(id='LEDGER_CODE', ctx=Load()), conversion=-1), Constant(value=':'), FormattedValue(value=Name(id='value', ctx=Load()), conversion=-1)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/fingerprints.py:global_reference",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/fingerprints.py:input_fingerprint": {
+      "behavior": {
+        "fingerprint": "d8e996ef460a6601e1a1129094a85b6e505373febb31513ee82049735ba9f2a9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), ops=[Eq()], comparators=[Constant(value=64)]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Name(id='character', ctx=Load()), ops=[In()], comparators=[Constant(value='0123456789abcdef')]), generators=[comprehension(target=Name(id='character', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/fingerprints.py:input_fingerprint",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/fingerprints.py:new_record_id": {
+      "behavior": {
+        "fingerprint": "f037a59928bafc453aaecef1a16df88b8d94350646d743e992f2e0d9ea919d5f",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='validate_record_id', ctx=Load()), args=[Name(id='__return__', ctx=Load())], keywords=[keyword(arg='kind', value=Name(id='kind', ctx=Load()))]), ops=[Eq()], comparators=[Name(id='__return__', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/fingerprints.py:new_record_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/fingerprints.py:validate_json_value": {
+      "behavior": {
+        "fingerprint": "7ab35868787d99e8bd976bd60f020649aebd59fc40ae431041f13e45d48cb48e",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/fingerprints.py:validate_json_value",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/fingerprints.py:validate_record_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/fingerprints.py:validate_record_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/layout.py:create_or_load_manifest": {
+      "behavior": {
+        "fingerprint": "c0c0154d15433153037aafe9a1ffcfb72c8c737a8c8721096324af67e51e1432",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=1), ctx=Load()), attr='schema_version', ctx=Load()), ops=[Eq()], comparators=[Constant(value=3)]))",
             "kind": "post"
           },
           {
-            "expression": "LEDGER_NAME in __return__[1].ledgers",
+            "expression": "Expression(body=Compare(left=Name(id='LEDGER_NAME', ctx=Load()), ops=[In()], comparators=[Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=1), ctx=Load()), attr='ledgers', ctx=Load())]))",
             "kind": "post"
           }
         ]
@@ -212,20 +1158,1226 @@
       },
       "signature": null
     },
-    "probeledger/reporting.py:_latest_by_pair": {
+    "probeledger/layout.py:load_layout": {
       "behavior": {
-        "fingerprint": "ee9ee41f2cb2bb0abb71832835b0392a9ce8bebe0d378130c6fb2cc4768c0f4a",
+        "fingerprint": "84d322a7f928ce4f999588dd54dfb279cb322a293a9683cfd240fada9d3630f2",
         "payload": [
           {
-            "expression": "set(__return__) == {(o.case_id, o.expectation_id) for o in observations}",
+            "expression": "Expression(body=Name(id='ProjectError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='__return__', ctx=Load()), Attribute(value=Name(id='ledgercore', ctx=Load()), attr='ResolvedLedgerLayout', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/layout.py:load_layout",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Case.validate_categories": {
+      "behavior": {
+        "fingerprint": "344a7e8e80f5bd0c85d5c460c61f7a6fdff6ea6189830f2151684db606e6a7d0",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]), Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Name(id='set', ctx=Load()), args=[Name(id='__return__', ctx=Load())])]), ops=[Eq()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='__return__', ctx=Load())])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Case.validate_categories",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Case.validate_fingerprint": {
+      "behavior": {
+        "fingerprint": "7901127e06c4a26e552770dd157450c4b8ada2362e1ca9a2e484bda26f384cd9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='self', ctx=Load())]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='input_fingerprint', ctx=Load()), ops=[Eq()], comparators=[Call(func=Name(id='input_fingerprint', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='target_id', ctx=Load()), Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='invocation', ctx=Load()), attr='args', ctx=Load()), Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='invocation', ctx=Load()), attr='kwargs', ctx=Load())])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Case.validate_fingerprint",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Case.validate_parent_case_id": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Case.validate_parent_case_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Case.validate_session_id": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Case.validate_session_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Case.validate_target_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Case.validate_target_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:CaseExpectation.validate_case_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:CaseExpectation.validate_case_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:CaseExpectation.validate_expectation_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:CaseExpectation.validate_expectation_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Category.validate_boundaries": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Category.validate_boundaries",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Category.validate_parent_category_id": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Category.validate_parent_category_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Category.validate_status_reason": {
+      "behavior": {
+        "fingerprint": "a31a581e7d52ec5c7fbc82fa925f23602f122a83d5bd839b7d166db0f95a24dc",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='self', ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "all(o in observations and (o.case_id, o.expectation_id) == pair for pair, o in __return__.items())",
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='status', ctx=Load()), ops=[NotIn()], comparators=[Tuple(elts=[Constant(value='deferred'), Constant(value='not-applicable')], ctx=Load())]), Call(func=Name(id='bool', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='review_reason', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Category.validate_status_reason",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Category.validate_target_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Category.validate_target_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:CategoryEvent.validate_category_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:CategoryEvent.validate_category_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:CategoryEvent.validate_status_reason": {
+      "behavior": {
+        "fingerprint": "86488ac9f3710f615927fdcf02c4b096262530f488833d294c3172b4c1e2df92",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='self', ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='status', ctx=Load()), ops=[NotIn()], comparators=[Tuple(elts=[Constant(value='deferred'), Constant(value='not-applicable')], ctx=Load())]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='reason', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:CategoryEvent.validate_status_reason",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Comparator.validate_comparator": {
+      "behavior": {
+        "fingerprint": "a1608d5675e2acc8708fa20e1c204a2aaef47d32047e4891bd6563e5be3da8ec",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='self', ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "all((o.created_at, o.id) <= (__return__[(o.case_id, o.expectation_id)].created_at, __return__[(o.case_id, o.expectation_id)].id) for o in observations)",
+            "expression": "Expression(body=Compare(left=Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='kind', ctx=Load()), ops=[Eq()], comparators=[Constant(value='numeric_tolerance')]), ops=[Eq()], comparators=[BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='absolute_tolerance', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='relative_tolerance', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Comparator.validate_comparator",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Comparator.validate_tolerance": {
+      "behavior": {
+        "fingerprint": "46458d9de3d15370561c5cc44da230019e007e75fe2852f613dbbd268f16bdce",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), BoolOp(op=And(), values=[UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='__return__', ctx=Load()), Name(id='bool', ctx=Load())])), Compare(left=Name(id='__return__', ctx=Load()), ops=[GtE()], comparators=[Constant(value=0)])])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Comparator.validate_tolerance",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:ExceptionOutcome.validate_message": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:ExceptionOutcome.validate_message",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Expectation.validate_case_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Expectation.validate_case_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Expectation.validate_resolved_state": {
+      "behavior": {
+        "fingerprint": "4fec2b4c98cc04f4a53b03b78cc336261b951dea3610fa85aa777e37e6c44998",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='self', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='outcome', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Call(func=Name(id='bool', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='unresolved_reason', ctx=Load())])]), BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='outcome', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='unresolved_reason', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='outcome', ctx=Load()), Name(id='ExceptionOutcome', ctx=Load())])), Compare(left=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='comparator', ctx=Load()), attr='kind', ctx=Load()), ops=[Eq()], comparators=[Constant(value='exception')])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Attribute(value=Name(id='self', ctx=Load()), attr='outcome', ctx=Load()), Name(id='ReturnOutcome', ctx=Load())])), Compare(left=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='comparator', ctx=Load()), attr='kind', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='exception')])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Expectation.validate_resolved_state",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Expectation.validate_supersedes": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Expectation.validate_supersedes",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Expectation.validate_target_revision_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Expectation.validate_target_revision_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Finding.validate_minimized_case_id": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Finding.validate_minimized_case_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Finding.validate_observation_ids": {
+      "behavior": {
+        "fingerprint": "344a7e8e80f5bd0c85d5c460c61f7a6fdff6ea6189830f2151684db606e6a7d0",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]), Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Name(id='set', ctx=Load()), args=[Name(id='__return__', ctx=Load())])]), ops=[Eq()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='__return__', ctx=Load())])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Finding.validate_observation_ids",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Invocation.validate_invocation_values": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Invocation.validate_invocation_values",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Observation.validate_case_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Observation.validate_case_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Observation.validate_duration": {
+      "behavior": {
+        "fingerprint": "a935df0a12d19e9daf5ca648b036a2627621d6d2ae83fc65e4610228f263c293",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]), UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='__return__', ctx=Load()), Name(id='bool', ctx=Load())])), Compare(left=Name(id='__return__', ctx=Load()), ops=[GtE()], comparators=[Constant(value=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Observation.validate_duration",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Observation.validate_expectation_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Observation.validate_expectation_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Observation.validate_output_size": {
+      "behavior": {
+        "fingerprint": "73f1805e64480fbae0592cc8b471b7120ee62fa4692a3b1daccc17d051b1f0ac",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]), Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='encode', ctx=Load()), args=[Constant(value='utf-8')])]), ops=[LtE()], comparators=[Name(id='MAX_OUTPUT_BYTES', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Observation.validate_output_size",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Observation.validate_run_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Observation.validate_run_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Record.validate_actor": {
+      "behavior": {
+        "fingerprint": "504f6014090b7c3e151698fb67383440baff7863dfe06788287268fc64183e22",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]), Call(func=Name(id='bool', ctx=Load()), args=[Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='strip', ctx=Load()))])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Record.validate_actor",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Record.validate_created_at": {
+      "behavior": {
+        "fingerprint": "c244b0cf0f2945bd3acd38a624d6c22b3f64e214a1bf0656b0a09071e3bb90fa",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]), Compare(left=Call(func=Attribute(value=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='datetime', ctx=Load()), attr='fromisoformat', ctx=Load()), args=[Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='replace', ctx=Load()), args=[Constant(value='Z'), Constant(value='+00:00')])]), attr='utcoffset', ctx=Load())), attr='total_seconds', ctx=Load())), ops=[Eq()], comparators=[Constant(value=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Record.validate_created_at",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Record.validate_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Record.validate_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Record.validate_project_uuid": {
+      "behavior": {
+        "fingerprint": "bc00d392d0aa3135ccf470a653c1d8e73ae25c2db7487297606c42aa7589e313",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]), Compare(left=Call(func=Name(id='str', ctx=Load()), args=[Call(func=Name(id='UUID', ctx=Load()), args=[Name(id='__return__', ctx=Load())])]), ops=[Eq()], comparators=[Name(id='__return__', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Record.validate_project_uuid",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Record.validate_provenance": {
+      "behavior": {
+        "fingerprint": "307526fb3d3d395314e0b4a18d30fe9fe6883e04e7db9296b1b26ad3f735e393",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]), Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='__return__', ctx=Load()), Name(id='dict', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Record.validate_provenance",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:ReturnOutcome.validate_value": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:ReturnOutcome.validate_value",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Review.validate_reason": {
+      "behavior": {
+        "fingerprint": "2405b441efc63381fd860385dbc80fc3128179c3a3f024ef68a6828f2c7aeaa3",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]), Call(func=Name(id='bool', ctx=Load()), args=[Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='strip', ctx=Load()))])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Review.validate_reason",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Review.validate_review_subject": {
+      "behavior": {
+        "fingerprint": "a971262adc658080cf60d321df9ed8fee84f98f23937f029b085657ff8c2a67f",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='self', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='subject_kind', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='expectation')]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='decision', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='approve'), Constant(value='reject')], ctx=Load())])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='subject_kind', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='finding')]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='decision', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='confirm'), Constant(value='reject'), Constant(value='duplicate'), Constant(value='resolve'), Constant(value='reopen')], ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Review.validate_review_subject",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Run.validate_dirty_fingerprint": {
+      "behavior": {
+        "fingerprint": "b62b58e871689f3c18d90541b94690f75fca280dd44648c3da660fd67d695c08",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='self', ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='git_dirty', ctx=Load()), ops=[Is()], comparators=[Constant(value=True)]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='dirty_fingerprint', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Run.validate_dirty_fingerprint",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Run.validate_linked_run_id": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Run.validate_linked_run_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Run.validate_runner_settings": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Run.validate_runner_settings",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Run.validate_target_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Run.validate_target_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Run.validate_target_revision_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Run.validate_target_revision_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:RunEvent.validate_run_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:RunEvent.validate_run_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Session.validate_limits": {
+      "behavior": {
+        "fingerprint": "68cd0b523e00e50e23083151df5279cae2ca6dd2244129abf651d1fb233b14ed",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Name(id='limit', ctx=Load()), ops=[GtE()], comparators=[Constant(value=0)]), generators=[comprehension(target=Name(id='limit', ctx=Store()), iter=Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='values', ctx=Load())), is_async=0)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Session.validate_limits",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Session.validate_starting_revision_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Session.validate_starting_revision_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Session.validate_target_ids": {
+      "behavior": {
+        "fingerprint": "3df5a563203a8170a2d16c4de3a45a29a65fa494768356ef2cb52e79ffa01524",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]), Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Name(id='set', ctx=Load()), args=[Name(id='__return__', ctx=Load())])]), ops=[Eq()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='__return__', ctx=Load())])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Session.validate_target_ids",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:SessionEvent.validate_details": {
+      "behavior": {
+        "fingerprint": "8e93a7652ab9f43bdf8770dd0d029a6059b617620298adc50c19a41fb5fd5ae9",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:SessionEvent.validate_details",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:SessionEvent.validate_event_kind": {
+      "behavior": {
+        "fingerprint": "7b0c4aa4cb88899a635c589c546fb17654005a2334f530cb15c436aff291e441",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='self', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='kind', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='finished')]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='stop_reason', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=None)])]), BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='kind', ctx=Load()), ops=[NotEq()], comparators=[Constant(value='decision')]), Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='stop_reason', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:SessionEvent.validate_event_kind",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:SessionEvent.validate_session_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:SessionEvent.validate_session_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:Target.validate_active_revision_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:Target.validate_active_revision_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:TargetActivation.validate_target_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:TargetActivation.validate_target_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:TargetActivation.validate_target_revision_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:TargetActivation.validate_target_revision_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:TargetRevision.validate_callable": {
+      "behavior": {
+        "fingerprint": "a940b80554baf651b9a4285a61e41562f4723e3cd64c3ccaef3f72a6ae42f6a2",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='split', ctx=Load()), args=[Constant(value=':')])]), ops=[Eq()], comparators=[Constant(value=2)]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Call(func=Attribute(value=Name(id='part', ctx=Load()), attr='isidentifier', ctx=Load())), generators=[comprehension(target=Name(id='component', ctx=Store()), iter=Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='split', ctx=Load()), args=[Constant(value=':')]), is_async=0), comprehension(target=Name(id='part', ctx=Store()), iter=Call(func=Attribute(value=Name(id='component', ctx=Load()), attr='split', ctx=Load()), args=[Constant(value='.')]), is_async=0)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:TargetRevision.validate_callable",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:TargetRevision.validate_target_id": {
+      "behavior": {
+        "fingerprint": "715e15c8088e9f9100273309887d5fab62e9fd2b4fd9744c1b50e9edc62440ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ValueError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:TargetRevision.validate_target_id",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:TargetRevision.validate_timeout": {
+      "behavior": {
+        "fingerprint": "e4e2ecd599007270834529fdb6884c78d5c5ea9908933284bf6356a88e60262e",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]), UnaryOp(op=Not(), operand=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='__return__', ctx=Load()), Name(id='bool', ctx=Load())])), Compare(left=Name(id='__return__', ctx=Load()), ops=[Gt()], comparators=[Constant(value=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:TargetRevision.validate_timeout",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:TargetRevision.validate_working_directory": {
+      "behavior": {
+        "fingerprint": "76c3dd34f5b6e3bfdb3d91f06376a5e83f9139300d7dd726147124fa0d387028",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='value', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[UnaryOp(op=Not(), operand=Call(func=Attribute(value=Call(func=Name(id='PurePosixPath', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), attr='is_absolute', ctx=Load()))), Compare(left=Constant(value='..'), ops=[NotIn()], comparators=[Attribute(value=Call(func=Name(id='PurePosixPath', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), attr='parts', ctx=Load())]), Compare(left=Constant(value='\\\\'), ops=[NotIn()], comparators=[Name(id='__return__', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:TargetRevision.validate_working_directory",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/models.py:json_schemas": {
+      "behavior": {
+        "fingerprint": "b90c958794f4318ebc1c536de2a703155d73b816d0a000fc24a70063172314e7",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), ops=[Eq()], comparators=[SetComp(elt=Attribute(value=Name(id='model', ctx=Load()), attr='__name__', ctx=Load()), generators=[comprehension(target=Name(id='model', ctx=Store()), iter=Name(id='RECORD_MODELS', ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/models.py:json_schemas",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/provenance.py:capture_provenance": {
+      "behavior": {
+        "fingerprint": "5666ccde745a2d777a2bd987fd4d98e47b844589fae3e134f1b36df32abfed86",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='python_version', ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Name(id='platform', ctx=Load()), attr='python_version', ctx=Load()))]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='package_names', ctx=Load())]), ops=[LtE()], comparators=[Call(func=Name(id='set', ctx=Load()), args=[Attribute(value=Name(id='__return__', ctx=Load()), attr='package_versions', ctx=Load())])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='git_dirty', ctx=Load()), ops=[IsNot()], comparators=[Constant(value=False)]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='dirty_fingerprint', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/provenance.py:capture_provenance",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/reporting.py:_latest_by_pair": {
+      "behavior": {
+        "fingerprint": "8d5af0342aaebe139b1ba3a2b6a0f79b679744659b0370cc5c9ac3fa27ebb80a",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), ops=[Eq()], comparators=[SetComp(elt=Tuple(elts=[Attribute(value=Name(id='o', ctx=Load()), attr='case_id', ctx=Load()), Attribute(value=Name(id='o', ctx=Load()), attr='expectation_id', ctx=Load())], ctx=Load()), generators=[comprehension(target=Name(id='o', ctx=Store()), iter=Name(id='observations', ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Name(id='o', ctx=Load()), ops=[In()], comparators=[Name(id='observations', ctx=Load())]), Compare(left=Tuple(elts=[Attribute(value=Name(id='o', ctx=Load()), attr='case_id', ctx=Load()), Attribute(value=Name(id='o', ctx=Load()), attr='expectation_id', ctx=Load())], ctx=Load()), ops=[Eq()], comparators=[Name(id='pair', ctx=Load())])]), generators=[comprehension(target=Tuple(elts=[Name(id='pair', ctx=Store()), Name(id='o', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='items', ctx=Load())), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Tuple(elts=[Attribute(value=Name(id='o', ctx=Load()), attr='created_at', ctx=Load()), Attribute(value=Name(id='o', ctx=Load()), attr='id', ctx=Load())], ctx=Load()), ops=[LtE()], comparators=[Tuple(elts=[Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Tuple(elts=[Attribute(value=Name(id='o', ctx=Load()), attr='case_id', ctx=Load()), Attribute(value=Name(id='o', ctx=Load()), attr='expectation_id', ctx=Load())], ctx=Load()), ctx=Load()), attr='created_at', ctx=Load()), Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Tuple(elts=[Attribute(value=Name(id='o', ctx=Load()), attr='case_id', ctx=Load()), Attribute(value=Name(id='o', ctx=Load()), attr='expectation_id', ctx=Load())], ctx=Load()), ctx=Load()), attr='id', ctx=Load())], ctx=Load())]), generators=[comprehension(target=Name(id='o', ctx=Store()), iter=Name(id='observations', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -239,18 +2391,18 @@
     },
     "probeledger/reporting.py:coverage_report": {
       "behavior": {
-        "fingerprint": "1ab7919cbb06c104d3159efe5d56e0d18eb993a32e8f386c998add3c51aa3c76",
+        "fingerprint": "3a572e29f3cbd5ff8cd3f5e2508c211551946b1eaebea0ffbe8209de41cb37ae",
         "payload": [
           {
-            "expression": "__return__.target_id == target_id",
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_id', ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "__return__.approved_mismatches + __return__.hypothesis_mismatches == __return__.latest_mismatches",
+            "expression": "Expression(body=Compare(left=BinOp(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='approved_mismatches', ctx=Load()), op=Add(), right=Attribute(value=Name(id='__return__', ctx=Load()), attr='hypothesis_mismatches', ctx=Load())), ops=[Eq()], comparators=[Attribute(value=Name(id='__return__', ctx=Load()), attr='latest_mismatches', ctx=Load())]))",
             "kind": "post"
           },
           {
-            "expression": "all(count >= 0 for count in __return__.category_case_counts.values())",
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Name(id='count', ctx=Load()), ops=[GtE()], comparators=[Constant(value=0)]), generators=[comprehension(target=Name(id='count', ctx=Store()), iter=Call(func=Attribute(value=Attribute(value=Name(id='__return__', ctx=Load()), attr='category_case_counts', ctx=Load()), attr='values', ctx=Load())), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -264,10 +2416,10 @@
     },
     "probeledger/reporting.py:detect_regressions": {
       "behavior": {
-        "fingerprint": "710f2d4a6e5907fe2e807c0d16fce5be9bc6a33fb5f0cf749e0abbcf70d9b1ce",
+        "fingerprint": "b8b9ad97521efe3a582db5d45e2290ba50d103bf078b67d9fdacabf01489bc2a",
         "payload": [
           {
-            "expression": "__return__.target_id == target_id",
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_id', ctx=Load())]))",
             "kind": "post"
           }
         ]
@@ -279,16 +2431,270 @@
       },
       "signature": null
     },
-    "probeledger/repository.py:ExpectationStore.conflicts_for": {
+    "probeledger/reporting.py:export_approved_fixtures": {
       "behavior": {
-        "fingerprint": "ff2b0febde0eae6a8de418291caea2957f6f4e62b6431ea8b873623346bb4073",
+        "fingerprint": "4d96533f36ee04f11721498487749432b40aa6cf8fe22033d890101cc4088211",
         "payload": [
           {
-            "expression": "len(__return__) != 1",
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='schema_version'), ctx=Load()), ops=[Eq()], comparators=[Constant(value=1)]))",
             "kind": "post"
           },
           {
-            "expression": "all(e.case_id == case_id and e.target_revision_id == target_revision_id for e in __return__)",
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='target_id'), ctx=Load()), ops=[Eq()], comparators=[Name(id='target_id', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='target_revision_id'), ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='revision', ctx=Load()), attr='id', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Subscript(value=Name(id='item', ctx=Load()), slice=Constant(value='target_revision_id'), ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='revision', ctx=Load()), attr='id', ctx=Load())]), generators=[comprehension(target=Name(id='item', ctx=Store()), iter=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='fixtures'), ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/reporting.py:export_approved_fixtures",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CaseStore.create_many": {
+      "behavior": {
+        "fingerprint": "783a96f8d8185b03cef6e46b3aec1825121ce2859f0999eeb9e2a3d92608a181",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), ops=[Eq()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='cases', ctx=Load())])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='result', ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='case', ctx=Load()), attr='target_id', ctx=Load())]), Compare(left=Attribute(value=Name(id='result', ctx=Load()), attr='input_fingerprint', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='case', ctx=Load()), attr='input_fingerprint', ctx=Load())])]), generators=[comprehension(target=Tuple(elts=[Name(id='case', ctx=Store()), Tuple(elts=[Name(id='result', ctx=Store()), Name(id='created', ctx=Store())], ctx=Store())], ctx=Store()), iter=Call(func=Name(id='zip', ctx=Load()), args=[Name(id='cases', ctx=Load()), Name(id='__return__', ctx=Load())]), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Name(id='created', ctx=Load())), Compare(left=Name(id='result', ctx=Load()), ops=[Eq()], comparators=[Name(id='case', ctx=Load())])]), generators=[comprehension(target=Tuple(elts=[Name(id='case', ctx=Store()), Tuple(elts=[Name(id='result', ctx=Store()), Name(id='created', ctx=Store())], ctx=Store())], ctx=Store()), iter=Call(func=Name(id='zip', ctx=Load()), args=[Name(id='cases', ctx=Load()), Name(id='__return__', ctx=Load())]), is_async=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CaseStore.create_many",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CaseStore.create_or_get": {
+      "behavior": {
+        "fingerprint": "e83f15c3442228856f30aff7b75f87dbc349e34a3d0d8b48f415aa54195942f6",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='case', ctx=Load()), attr='target_id', ctx=Load())]), Compare(left=Attribute(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), attr='input_fingerprint', ctx=Load()), ops=[Eq()], comparators=[Attribute(value=Name(id='case', ctx=Load()), attr='input_fingerprint', ctx=Load())])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[UnaryOp(op=Not(), operand=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=1), ctx=Load())), Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), ops=[Eq()], comparators=[Name(id='case', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CaseStore.create_or_get",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CaseStore.lookup": {
+      "behavior": {
+        "fingerprint": "fca838b206c6d30725281fd6ee31f5921b238f32bbc3b9626ce1bff2a13fdd59",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_id', ctx=Load())]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='input_fingerprint', ctx=Load()), ops=[Eq()], comparators=[Call(func=Name(id='input_fingerprint', ctx=Load()), args=[Name(id='target_id', ctx=Load()), Name(id='args', ctx=Load()), Name(id='kwargs', ctx=Load())])])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CaseStore.lookup",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CaseStore.page_for_target": {
+      "behavior": {
+        "fingerprint": "74f3daaafa67dfafc9d13fc1fdf7e2013ef93f653749fcf089190dada5467f81",
+        "payload": [
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load())]), ops=[LtE()], comparators=[Name(id='limit', ctx=Load())]), Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=1), ctx=Load()), ops=[GtE()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load())])])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='case', ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_id', ctx=Load())]), generators=[comprehension(target=Name(id='case', ctx=Store()), iter=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Name(id='category_id', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Name(id='category_id', ctx=Load()), ops=[In()], comparators=[Attribute(value=Name(id='case', ctx=Load()), attr='category_ids', ctx=Load())]), generators=[comprehension(target=Name(id='case', ctx=Store()), iter=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), is_async=0)])])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=ListComp(elt=Attribute(value=Name(id='case', ctx=Load()), attr='id', ctx=Load()), generators=[comprehension(target=Name(id='case', ctx=Store()), iter=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), is_async=0)]), ops=[Eq()], comparators=[Call(func=Name(id='sorted', ctx=Load()), args=[GeneratorExp(elt=Attribute(value=Name(id='case', ctx=Load()), attr='id', ctx=Load()), generators=[comprehension(target=Name(id='case', ctx=Store()), iter=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value=0), ctx=Load()), is_async=0)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CaseStore.page_for_target",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CaseStore.save": {
+      "behavior": {
+        "fingerprint": "bde23b4a523bfd9d8f6c7d477469044ee32870da0f9649dc4ad914479ae1ec87",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='record', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CaseStore.save",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CategoryStore.append_event": {
+      "behavior": {
+        "fingerprint": "27525069d600369963ed4b3bda73be4672dc0abb68403048f2db2b3118a1109f",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='event', ctx=Load())]), Compare(left=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='current_status', ctx=Load()), args=[Attribute(value=Name(id='event', ctx=Load()), attr='category_id', ctx=Load())]), ops=[Eq()], comparators=[Attribute(value=Name(id='event', ctx=Load()), attr='status', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CategoryStore.append_event",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CategoryStore.create": {
+      "behavior": {
+        "fingerprint": "5a3dc7bb4c857e61c40d5529af9d0cfd42f1a703dd1f39c01b0c0465182f7feb",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='category', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CategoryStore.create",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CategoryStore.current_status": {
+      "behavior": {
+        "fingerprint": "d6bdf2ffc2f90572641a6f3ee2fda736722dabbe9dc1eccf3174c9b7b0512164",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='unexplored'), Constant(value='explored'), Constant(value='deferred'), Constant(value='not-applicable')], ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CategoryStore.current_status",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:CategoryStore.for_target": {
+      "behavior": {
+        "fingerprint": "450127abc316079f23f3b8d8a14b17bb988508b1d5b16109259758df484c9688",
+        "payload": [
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='category', ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_id', ctx=Load())]), generators=[comprehension(target=Name(id='category', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=ListComp(elt=Attribute(value=Name(id='category', ctx=Load()), attr='id', ctx=Load()), generators=[comprehension(target=Name(id='category', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)]), ops=[Eq()], comparators=[Call(func=Name(id='sorted', ctx=Load()), args=[GeneratorExp(elt=Attribute(value=Name(id='category', ctx=Load()), attr='id', ctx=Load()), generators=[comprehension(target=Name(id='category', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:CategoryStore.for_target",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ExpectationStore.conflicts_for": {
+      "behavior": {
+        "fingerprint": "42671b9955afa982f3c6ef281ae68ec2807ca509ef2965d65f16b9d8476a8215",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), ops=[NotEq()], comparators=[Constant(value=1)]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='case_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='case_id', ctx=Load())]), Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='target_revision_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_revision_id', ctx=Load())])]), generators=[comprehension(target=Name(id='e', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -302,14 +2708,14 @@
     },
     "probeledger/repository.py:ExpectationStore.current_for_case": {
       "behavior": {
-        "fingerprint": "1ea5caee1b45565d23f1f3a31c45ef4943994c9d16769e0d9258466273c25406",
+        "fingerprint": "35820cf432f059624a2a368f99486e9b83d70129da2eada5cadc201a36dba708",
         "payload": [
           {
-            "expression": "all(e.case_id == case_id for e in __return__)",
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='case_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='case_id', ctx=Load())]), generators=[comprehension(target=Name(id='e', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           },
           {
-            "expression": "all(e.id not in {other.supersedes for other in __return__} for e in __return__)",
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='id', ctx=Load()), ops=[NotIn()], comparators=[SetComp(elt=Attribute(value=Name(id='other', ctx=Load()), attr='supersedes', ctx=Load()), generators=[comprehension(target=Name(id='other', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]), generators=[comprehension(target=Name(id='e', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -323,14 +2729,14 @@
     },
     "probeledger/repository.py:ExpectationStore.for_case": {
       "behavior": {
-        "fingerprint": "71200e15cc0dc818a3e858dd0e70d3335a6c11e949735803a69e909dca0f9c0b",
+        "fingerprint": "2925fe54d0a6cb8ea169499ad2aedbd7a3013060d1a909065561653a9a5661c5",
         "payload": [
           {
-            "expression": "all(e.case_id == case_id for e in __return__)",
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='case_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='case_id', ctx=Load())]), generators=[comprehension(target=Name(id='e', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           },
           {
-            "expression": "target_revision_id is None or all(e.target_revision_id == target_revision_id for e in __return__)",
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Name(id='target_revision_id', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='target_revision_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_revision_id', ctx=Load())]), generators=[comprehension(target=Name(id='e', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])])]))",
             "kind": "post"
           }
         ]
@@ -342,12 +2748,41 @@
       },
       "signature": null
     },
-    "probeledger/repository.py:ExpectationStore.unresolved_for_case": {
+    "probeledger/repository.py:ExpectationStore.save": {
       "behavior": {
-        "fingerprint": "0a402513e4e34a0bf899d77a7049720d536ee2c39d0d604bb3fd781d4199cec1",
+        "fingerprint": "6fb1afdfcf5a662b8cec958d02a08b597393b4d236e71da11328f93410f55ff4",
         "payload": [
           {
-            "expression": "all(e.case_id == case_id and e.outcome is None for e in __return__)",
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='expectation', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ExpectationStore.save",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ExpectationStore.unresolved_for_case": {
+      "behavior": {
+        "fingerprint": "0fb9350218d420c006a0b2dfce8f72dd035200aef9d5a79b97cdf1fb28d87658",
+        "payload": [
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='case_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='case_id', ctx=Load())]), Compare(left=Attribute(value=Name(id='e', ctx=Load()), attr='outcome', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)])]), generators=[comprehension(target=Name(id='e', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -359,12 +2794,128 @@
       },
       "signature": null
     },
-    "probeledger/repository.py:ReviewStore.finding_status": {
+    "probeledger/repository.py:FindingStore.save": {
       "behavior": {
-        "fingerprint": "568c56867ad416b98c0b59be3df8dea36c67b1617696e8cb2d9fa6e56ee5406b",
+        "fingerprint": "bde23b4a523bfd9d8f6c7d477469044ee32870da0f9649dc4ad914479ae1ec87",
         "payload": [
           {
-            "expression": "__return__ in ('suspected', 'confirmed', 'rejected', 'duplicate', 'resolved', 'reopened')",
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='record', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:FindingStore.save",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RecordStore.get": {
+      "behavior": {
+        "fingerprint": "599c55c5c5c82c7d9702d0864f2916de96ce815eefb05c28cdc3581d8f4f3bd5",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='CorruptRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='UnsupportedSchemaError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='__return__', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='model_type', ctx=Load())]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='id', ctx=Load()), ops=[Eq()], comparators=[Name(id='record_id', ctx=Load())])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RecordStore.get",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RecordStore.list": {
+      "behavior": {
+        "fingerprint": "1cf1decd27620dce13de313accc4d880cbe66103a28520003d05d4e2e103578b",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='CorruptRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='UnsupportedSchemaError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=ListComp(elt=Attribute(value=Name(id='record', ctx=Load()), attr='id', ctx=Load()), generators=[comprehension(target=Name(id='record', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)]), ops=[Eq()], comparators=[Call(func=Name(id='sorted', ctx=Load()), args=[GeneratorExp(elt=Attribute(value=Name(id='record', ctx=Load()), attr='id', ctx=Load()), generators=[comprehension(target=Name(id='record', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Call(func=Name(id='isinstance', ctx=Load()), args=[Name(id='record', ctx=Load()), Attribute(value=Name(id='self', ctx=Load()), attr='model_type', ctx=Load())]), generators=[comprehension(target=Name(id='record', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RecordStore.list",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RecordStore.save": {
+      "behavior": {
+        "fingerprint": "eef46a160ec827d6b8daec322a0d00e5eca1bc18662a692bdd8bc01d487eb149",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='TypeError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='CorruptRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='record', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RecordStore.save",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:ReviewStore.finding_status": {
+      "behavior": {
+        "fingerprint": "6f8595d537307f1cd876570bf1ece6ab918d3676961b1a4aff947a305db2b4f1",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='suspected'), Constant(value='confirmed'), Constant(value='rejected'), Constant(value='duplicate'), Constant(value='resolved'), Constant(value='reopened')], ctx=Load())]))",
             "kind": "post"
           }
         ]
@@ -378,10 +2929,10 @@
     },
     "probeledger/repository.py:ReviewStore.for_expectation": {
       "behavior": {
-        "fingerprint": "dd8020acd4fcf3583676f762a7bd14a311f7b12b19f906386ae3d94c6437df20",
+        "fingerprint": "35395c41d487459defadeb4de9bd6a4103e84da72b46e0452ee6820409a08940",
         "payload": [
           {
-            "expression": "all(r.subject_kind == 'expectation' and r.subject_id == expectation_id for r in __return__)",
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='r', ctx=Load()), attr='subject_kind', ctx=Load()), ops=[Eq()], comparators=[Constant(value='expectation')]), Compare(left=Attribute(value=Name(id='r', ctx=Load()), attr='subject_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='expectation_id', ctx=Load())])]), generators=[comprehension(target=Name(id='r', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -395,10 +2946,10 @@
     },
     "probeledger/repository.py:ReviewStore.for_finding": {
       "behavior": {
-        "fingerprint": "b95814e753dc266d9c05b6be95ea2a6d9575d26bed060bcf7818b83ddb125a61",
+        "fingerprint": "59ad83b77a8a7810c330ad486e363f72a4567e377c31209dc4aa238aa0fbb5f8",
         "payload": [
           {
-            "expression": "all(r.subject_kind == 'finding' and r.subject_id == finding_id for r in __return__)",
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='r', ctx=Load()), attr='subject_kind', ctx=Load()), ops=[Eq()], comparators=[Constant(value='finding')]), Compare(left=Attribute(value=Name(id='r', ctx=Load()), attr='subject_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='finding_id', ctx=Load())])]), generators=[comprehension(target=Name(id='r', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
@@ -412,10 +2963,10 @@
     },
     "probeledger/repository.py:ReviewStore.latest_for_expectation": {
       "behavior": {
-        "fingerprint": "d3d47700defd4c656c9b2f044ac7ad84ade2a0423dfb095d52893950613c9b9e",
+        "fingerprint": "aa1da1a567af36694862f159828bc6f2341a35c01fa283181edf8c6724c946c5",
         "payload": [
           {
-            "expression": "__return__ is None or (__return__.subject_kind == 'expectation' and __return__.subject_id == expectation_id)",
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='subject_kind', ctx=Load()), ops=[Eq()], comparators=[Constant(value='expectation')]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='subject_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='expectation_id', ctx=Load())])])]))",
             "kind": "post"
           }
         ]
@@ -429,10 +2980,10 @@
     },
     "probeledger/repository.py:ReviewStore.latest_for_finding": {
       "behavior": {
-        "fingerprint": "fb0b37f51710bf43bce3e820ff6c302e65cb57920f11f939302020ea2eb71788",
+        "fingerprint": "eaffc5aa6123f7b8ef3c2ff8787e0c10657c98567273daa2b0e4563fb8cd6aed",
         "payload": [
           {
-            "expression": "__return__ is None or (__return__.subject_kind == 'finding' and __return__.subject_id == finding_id)",
+            "expression": "Expression(body=BoolOp(op=Or(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), BoolOp(op=And(), values=[Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='subject_kind', ctx=Load()), ops=[Eq()], comparators=[Constant(value='finding')]), Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='subject_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='finding_id', ctx=Load())])])]))",
             "kind": "post"
           }
         ]
@@ -444,17 +2995,551 @@
       },
       "signature": null
     },
-    "probeledger/repository.py:RunStore.observations_for_run": {
+    "probeledger/repository.py:ReviewStore.save": {
       "behavior": {
-        "fingerprint": "22de521020930517e7b6737a35d6e3cb26405b2b97e00dd89b93c5a22b831fc2",
+        "fingerprint": "716285c0bda13e7aaf459385d1dbf8eecd198c1beac8144b740e14f3baab0064",
         "payload": [
           {
-            "expression": "all(item.run_id == run_id for item in __return__)",
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationConflictError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='review', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:ReviewStore.save",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RunStore.append_observation": {
+      "behavior": {
+        "fingerprint": "d346d7186e23b6dc87f5c4d6787934d6a0a1d5f6319f47ee69a2fcb937c3902b",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='observation', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RunStore.append_observation",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RunStore.create": {
+      "behavior": {
+        "fingerprint": "cda19817c753802e0f115e8036a17461aa5ea80c39e5c605b40436a877421f05",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='RunLifecycleError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='run', ctx=Load())]), Compare(left=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='status', ctx=Load()), args=[Attribute(value=Name(id='run', ctx=Load()), attr='id', ctx=Load())]), ops=[Eq()], comparators=[Constant(value='started')])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RunStore.create",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RunStore.finish": {
+      "behavior": {
+        "fingerprint": "f2c0d68d3a7ce03284171c3c99ef2a68e7ab017c24401b9d691f9cb625571095",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Eq()], comparators=[Name(id='event', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RunStore.finish",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RunStore.observations_for_run": {
+      "behavior": {
+        "fingerprint": "da3ff8826571d7f04e068dacbcef9707a930e411a45f8aa1386ba136bfb8b2ab",
+        "payload": [
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='item', ctx=Load()), attr='run_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='run_id', ctx=Load())]), generators=[comprehension(target=Name(id='item', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
             "kind": "post"
           }
         ]
       },
       "definition": "probeledger/repository.py:RunStore.observations_for_run",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RunStore.status": {
+      "behavior": {
+        "fingerprint": "735236374683bd1921e7be9ed42d9f7aa7b0d0e0539adf5814aae84a1130bef5",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='started'), Constant(value='completed'), Constant(value='interrupted'), Constant(value='failed')], ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RunStore.status",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:RunStore.unfinished_case_expectations": {
+      "behavior": {
+        "fingerprint": "b20ce0b27fad682aba29fbee3ae7e126794fe7779b0bd6cec5538fd05c0bd1ef",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Tuple(elts=[Attribute(value=Name(id='link', ctx=Load()), attr='case_id', ctx=Load()), Attribute(value=Name(id='link', ctx=Load()), attr='expectation_id', ctx=Load())], ctx=Load()), ops=[NotIn()], comparators=[SetComp(elt=Tuple(elts=[Attribute(value=Name(id='item', ctx=Load()), attr='case_id', ctx=Load()), Attribute(value=Name(id='item', ctx=Load()), attr='expectation_id', ctx=Load())], ctx=Load()), generators=[comprehension(target=Name(id='item', ctx=Store()), iter=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='observations_for_run', ctx=Load()), args=[Name(id='run_id', ctx=Load())]), is_async=0)])]), generators=[comprehension(target=Name(id='link', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:RunStore.unfinished_case_expectations",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:SessionStore.append_decision": {
+      "behavior": {
+        "fingerprint": "892f8b1984c73abf713012ccd1168e9f75e55dc043c213638b26b3f059a17646",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='event', ctx=Load())]), Compare(left=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='status', ctx=Load()), args=[Attribute(value=Name(id='event', ctx=Load()), attr='session_id', ctx=Load())]), ops=[Eq()], comparators=[Constant(value='open')])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:SessionStore.append_decision",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:SessionStore.append_event": {
+      "behavior": {
+        "fingerprint": "d1bb7440b043bcb9299039a8b9182e959bcaea7cca61ee61703bd547bf50ad79",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='event', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:SessionStore.append_event",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:SessionStore.events_for_session": {
+      "behavior": {
+        "fingerprint": "18275e7bd41e607c882640218a24c98c51c62472c33623be3351d7fb864e5a6e",
+        "payload": [
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='event', ctx=Load()), attr='session_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='session_id', ctx=Load())]), generators=[comprehension(target=Name(id='event', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=ListComp(elt=Attribute(value=Name(id='event', ctx=Load()), attr='id', ctx=Load()), generators=[comprehension(target=Name(id='event', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)]), ops=[Eq()], comparators=[Call(func=Name(id='sorted', ctx=Load()), args=[GeneratorExp(elt=Attribute(value=Name(id='event', ctx=Load()), attr='id', ctx=Load()), generators=[comprehension(target=Name(id='event', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:SessionStore.events_for_session",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:SessionStore.finish": {
+      "behavior": {
+        "fingerprint": "477a7760c835e8872c77be2d714b0271fc43443e222fb56300b908ca605abe35",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='event', ctx=Load())]), Compare(left=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='status', ctx=Load()), args=[Attribute(value=Name(id='event', ctx=Load()), attr='session_id', ctx=Load())]), ops=[Eq()], comparators=[Constant(value='finished')])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:SessionStore.finish",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:SessionStore.start": {
+      "behavior": {
+        "fingerprint": "2862b4b1063f7db2c288fca3dcf7dbf7c2a0953196d95261c38ab6a4426dd394",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=BoolOp(op=And(), values=[Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='session', ctx=Load())]), Compare(left=Call(func=Attribute(value=Name(id='self', ctx=Load()), attr='status', ctx=Load()), args=[Attribute(value=Name(id='session', ctx=Load()), attr='id', ctx=Load())]), ops=[Eq()], comparators=[Constant(value='open')])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:SessionStore.start",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:SessionStore.status": {
+      "behavior": {
+        "fingerprint": "93998cdcb350da6415784e2a9af127e57a8940a8ea707bdd46c4378f21e58a8d",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='open'), Constant(value='finished')], ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:SessionStore.status",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:TargetStore.activate_revision": {
+      "behavior": {
+        "fingerprint": "9a34662ed8952d7474102e90222213b0cd1be5929dc42009d6c8816604755a76",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='activation', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:TargetStore.activate_revision",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:TargetStore.active_revision": {
+      "behavior": {
+        "fingerprint": "b8b9ad97521efe3a582db5d45e2290ba50d103bf078b67d9fdacabf01489bc2a",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Attribute(value=Name(id='__return__', ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_id', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:TargetStore.active_revision",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:TargetStore.add_revision": {
+      "behavior": {
+        "fingerprint": "62e8fd27f430bed8ac1d817b078b8061377d569abd0ed9369545735003f1a60e",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='RecordNotFoundError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='revision', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:TargetStore.add_revision",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:TargetStore.create": {
+      "behavior": {
+        "fingerprint": "6ef8a3d62fe3688f6f8ab5bf5b51d3403a24e676d574dae05e245a37a239467a",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='ExpectationPolicyError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Name(id='DuplicateRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Name(id='__return__', ctx=Load()), ops=[Is()], comparators=[Name(id='target', ctx=Load())]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:TargetStore.create",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:TargetStore.revision_history": {
+      "behavior": {
+        "fingerprint": "ffdfd3bb6aa27a47c7d5fc53f165f8e792c8ed6c6af0a95b48c7895242783d52",
+        "payload": [
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Attribute(value=Name(id='r', ctx=Load()), attr='target_id', ctx=Load()), ops=[Eq()], comparators=[Name(id='target_id', ctx=Load())]), generators=[comprehension(target=Name(id='r', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=ListComp(elt=Attribute(value=Name(id='r', ctx=Load()), attr='revision', ctx=Load()), generators=[comprehension(target=Name(id='r', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)]), ops=[Eq()], comparators=[Call(func=Name(id='sorted', ctx=Load()), args=[GeneratorExp(elt=Attribute(value=Name(id='r', ctx=Load()), attr='revision', ctx=Load()), generators=[comprehension(target=Name(id='r', ctx=Store()), iter=Name(id='__return__', ctx=Load()), is_async=0)])])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:TargetStore.revision_history",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/repository.py:serialize_record": {
+      "behavior": {
+        "fingerprint": "b5245f5b2f9bc337973bbdeb2edb0db76dfd6e749d3fb39880a522abb8038fe4",
+        "payload": [
+          {
+            "expression": "Expression(body=Name(id='CorruptRecordError', ctx=Load()))",
+            "kind": "raises"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Call(func=Attribute(value=Name(id='__return__', ctx=Load()), attr='encode', ctx=Load()), args=[Constant(value='utf-8')])]), ops=[LtE()], comparators=[Name(id='MAX_RECORD_BYTES', ctx=Load())]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Call(func=Attribute(value=Name(id='json', ctx=Load()), attr='loads', ctx=Load()), args=[Name(id='__return__', ctx=Load())]), ops=[Eq()], comparators=[Call(func=Attribute(value=Name(id='record', ctx=Load()), attr='model_dump', ctx=Load()), keywords=[keyword(arg='mode', value=Constant(value='json'))])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/repository.py:serialize_record",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/storage.py:doctor": {
+      "behavior": {
+        "fingerprint": "3df58c8a373f7d2d0fddda94590d315a72fd976f3efb52986e1f311bc3a4addd",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='schema_version'), ctx=Load()), ops=[Eq()], comparators=[Constant(value=1)]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='ok'), ctx=Load()), ops=[Eq()], comparators=[UnaryOp(op=Not(), operand=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='issues'), ctx=Load()))]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Constant(value='code'), ops=[In()], comparators=[Name(id='issue', ctx=Load())]), Compare(left=Constant(value='message'), ops=[In()], comparators=[Name(id='issue', ctx=Load())])]), generators=[comprehension(target=Name(id='issue', ctx=Store()), iter=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='issues'), ctx=Load()), is_async=0)])]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/storage.py:doctor",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/storage.py:init_project": {
+      "behavior": {
+        "fingerprint": "b55a21e85abbc3b41dfb6e65318cc614e1247dedc5c22031a3458daadef947d9",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='schema_version'), ctx=Load()), ops=[Eq()], comparators=[Constant(value=1)]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='data'), ctx=Load()), slice=Constant(value='storage'), ctx=Load()), ops=[Eq()], comparators=[Constant(value='external')]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='indexes'), ctx=Load()), slice=Constant(value='storage'), ctx=Load()), ops=[Eq()], comparators=[Constant(value='cache')]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/storage.py:init_project",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/storage.py:storage_set_data": {
+      "behavior": {
+        "fingerprint": "b55a21e85abbc3b41dfb6e65318cc614e1247dedc5c22031a3458daadef947d9",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='schema_version'), ctx=Load()), ops=[Eq()], comparators=[Constant(value=1)]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='data'), ctx=Load()), slice=Constant(value='storage'), ctx=Load()), ops=[Eq()], comparators=[Constant(value='external')]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='indexes'), ctx=Load()), slice=Constant(value='storage'), ctx=Load()), ops=[Eq()], comparators=[Constant(value='cache')]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/storage.py:storage_set_data",
+      "effects": {
+        "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "payload": []
+      },
+      "signature": null
+    },
+    "probeledger/storage.py:storage_where": {
+      "behavior": {
+        "fingerprint": "b55a21e85abbc3b41dfb6e65318cc614e1247dedc5c22031a3458daadef947d9",
+        "payload": [
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='schema_version'), ctx=Load()), ops=[Eq()], comparators=[Constant(value=1)]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='data'), ctx=Load()), slice=Constant(value='storage'), ctx=Load()), ops=[Eq()], comparators=[Constant(value='external')]))",
+            "kind": "post"
+          },
+          {
+            "expression": "Expression(body=Compare(left=Subscript(value=Subscript(value=Name(id='__return__', ctx=Load()), slice=Constant(value='indexes'), ctx=Load()), slice=Constant(value='storage'), ctx=Load()), ops=[Eq()], comparators=[Constant(value='cache')]))",
+            "kind": "post"
+          }
+        ]
+      },
+      "definition": "probeledger/storage.py:storage_where",
       "effects": {
         "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "payload": []

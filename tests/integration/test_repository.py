@@ -98,7 +98,7 @@ def test_immutable_records_round_trip_and_refuse_overwrite(tmp_path: Path) -> No
     store, project_uuid, target_id = make_store(tmp_path)
     case = make_case(project_uuid, target_id, "1")
 
-    saved = store.save(case)
+    saved = store.save(record=case)
 
     assert store.get(case.id) == saved
     assert store.list() == [case]

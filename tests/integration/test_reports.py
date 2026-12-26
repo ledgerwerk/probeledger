@@ -382,7 +382,7 @@ def test_reports_findings_review_transitions_and_approved_fixtures(
             "minimized_case_id": cases[0].id,
         }
     )
-    FindingStore(data_root, project_uuid).save(finding)
+    FindingStore(data_root, project_uuid).save(record=finding)
     assert reviews.finding_status(finding.id) == "suspected"
     with pytest.raises(ExpectationPolicyError, match="cannot transition"):
         reviews.save(review_finding(project_uuid, finding, "resolve"))

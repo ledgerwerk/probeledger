@@ -103,7 +103,12 @@ def _initialize_layout(layout: Any) -> ProjectConfig:
 
 
 def init_project(start: Path) -> dict[str, object]:
-    """Explicitly create missing schema-3 project state and storage bindings."""
+    """Explicitly create missing schema-3 project state and storage bindings.
+
+    post: __return__['schema_version'] == 1
+    post: __return__['data']['storage'] == 'external'
+    post: __return__['indexes']['storage'] == 'cache'
+    """
     requested_root = start.expanduser().resolve(strict=False)
     locator = ledgercore.locate_ledger_project(requested_root)
     project_root = locator.project_root if locator is not None else requested_root
@@ -122,7 +127,12 @@ def init_project(start: Path) -> dict[str, object]:
 
 
 def storage_where(start: Path) -> dict[str, object]:
-    """Return canonical storage paths without creating or changing files."""
+    """Return canonical storage paths without creating or changing files.
+
+    post: __return__['schema_version'] == 1
+    post: __return__['data']['storage'] == 'external'
+    post: __return__['indexes']['storage'] == 'cache'
+    """
     layout = load_layout(start)
     data_mount = layout.mounts[DATA_MOUNT]
     index_mount = layout.mounts[INDEX_MOUNT]
@@ -147,7 +157,12 @@ def storage_where(start: Path) -> dict[str, object]:
 
 
 def storage_set_data(start: Path, external_root: Path) -> dict[str, object]:
-    """Persist a local external data-root override without moving existing data."""
+    """Persist a local external data-root override without moving existing data.
+
+    post: __return__['schema_version'] == 1
+    post: __return__['data']['storage'] == 'external'
+    post: __return__['indexes']['storage'] == 'cache'
+    """
     layout = load_layout(start)
     override_path = layout.local_config_path
     root_text = str(external_root.expanduser().resolve(strict=False))
@@ -174,7 +189,12 @@ def storage_set_data(start: Path, external_root: Path) -> dict[str, object]:
 
 
 def doctor(start: Path) -> DoctorResult:
-    """Diagnose project config and storage ownership without repairing anything."""
+    """Diagnose project config and storage ownership without repairing anything.
+
+    post: __return__['schema_version'] == 1
+    post: __return__['ok'] == (not __return__['issues'])
+    post: all('code' in issue and 'message' in issue for issue in __return__['issues'])
+    """
     try:
         layout = load_layout(start)
     except ProbeLedgerError as exc:

@@ -82,7 +82,12 @@ def capture_provenance(
     project_root: Path,
     package_names: Sequence[str] = ("probeledger", "ledgercore"),
 ) -> Provenance:
-    """Capture interpreter/package versions and local Git dirty state."""
+    """Capture interpreter, package, and local Git provenance.
+
+    post: __return__.python_version == platform.python_version()
+    post: set(package_names) <= set(__return__.package_versions)
+    post: __return__.git_dirty is not False or __return__.dirty_fingerprint is None
+    """
     root = project_root.expanduser().resolve(strict=False)
     package_versions: dict[str, str] = {}
     for package_name in package_names:

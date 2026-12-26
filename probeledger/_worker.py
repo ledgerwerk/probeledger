@@ -114,6 +114,11 @@ def _read_request(path: Path) -> dict[str, Any]:
 
 
 def main() -> int:
+    """Return 2 for invalid argv shape; otherwise write a result and return 0.
+
+    post: __return__ in (0, 2)
+    post: (__return__ == 2) == (len(sys.argv) != 3)
+    """
     if len(sys.argv) != 3:
         return 2
     request_path = Path(sys.argv[1])

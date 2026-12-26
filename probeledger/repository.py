@@ -73,7 +73,12 @@ def _read_bounded(path: Path) -> bytes:
 
 
 def serialize_record(record: Record) -> str:
-    """Return deterministic UTF-8 JSON after checking JSON safety and size."""
+    """Serialize a JSON-safe record within the repository size limit.
+
+    raises: CorruptRecordError
+    post: len(__return__.encode('utf-8')) <= MAX_RECORD_BYTES
+    post: json.loads(__return__) == record.model_dump(mode='json')
+    """
     payload = record.model_dump(mode="json")
     validate_json_value(payload, path="$record")
     text = dumps_json(payload, compact=True, ensure_ascii=False, sort_keys=True)
@@ -177,14 +182,26 @@ class RecordStore(Generic[RecordType]):
         return record
 
     def save(self, record: RecordType) -> RecordType:
-        """Atomically create an immutable record, refusing replacement."""
+        """Atomically create and return a record belonging to this store.
+
+        raises: TypeError
+        raises: CorruptRecordError
+        raises: DuplicateRecordError
+        post: __return__ is record
+        """
         self._validate_record(record)
         text = serialize_record(record)
         with self._record_lock():
             return self._write_locked(record, text)
 
     def get(self, record_id: str) -> RecordType:
-        """Load one record without creating directories or changing state."""
+        """Load the requested record without modifying the store.
+
+        raises: RecordNotFoundError
+        raises: CorruptRecordError
+        raises: UnsupportedSchemaError
+        post: isinstance(__return__, self.model_type) and __return__.id == record_id
+        """
         path = self._record_path(record_id)
         if path.is_symlink():
             raise CorruptRecordError(f"record must not be a symlink: {path}")
@@ -197,7 +214,13 @@ class RecordStore(Generic[RecordType]):
         return self._decode(raw, path)
 
     def list(self) -> list[RecordType]:
-        """Load all records in deterministic filename order without writing."""
+        """Load all records in deterministic ID order without writing.
+
+        raises: CorruptRecordError
+        raises: UnsupportedSchemaError
+        post: [record.id for record in __return__] == sorted(record.id for record in __return__)
+        post: all(isinstance(record, self.model_type) for record in __return__)
+        """
         if not self._collection_path.exists():
             return []
         if self._collection_path.is_symlink() or not self._collection_path.is_dir():
@@ -270,6 +293,12 @@ class TargetStore(RecordStore[Target]):
         )
 
     def create(self, target: Target, revision: TargetRevision) -> Target:
+        """Create a target with its matching initial revision.
+
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is target
+        """
         self._validate_record(target)
         self.revisions._validate_record(revision)
         if target.active_revision_id != revision.id or revision.target_id != target.id:
@@ -292,6 +321,13 @@ class TargetStore(RecordStore[Target]):
             return self._write_locked(target, target_text)
 
     def add_revision(self, revision: TargetRevision) -> TargetRevision:
+        """Append the next sequential revision for an existing target.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is revision
+        """
         self.revisions._validate_record(revision)
         text = serialize_record(revision)
         with self._record_lock():
@@ -313,6 +349,13 @@ class TargetStore(RecordStore[Target]):
             return self.revisions._write_locked(revision, text)
 
     def activate_revision(self, activation: TargetActivation) -> TargetActivation:
+        """Append an activation for a revision owned by the target.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is activation
+        """
         self.activations._validate_record(activation)
         text = serialize_record(activation)
         with self._record_lock():
@@ -325,6 +368,11 @@ class TargetStore(RecordStore[Target]):
             return self.activations._write_locked(activation, text)
 
     def revision_history(self, target_id: str) -> list[TargetRevision]:
+        """Return the target's revisions in revision-number order.
+
+        post: all(r.target_id == target_id for r in __return__)
+        post: [r.revision for r in __return__] == sorted(r.revision for r in __return__)
+        """
         self.get(target_id)
         return sorted(
             (
@@ -336,6 +384,10 @@ class TargetStore(RecordStore[Target]):
         )
 
     def active_revision(self, target_id: str) -> TargetRevision:
+        """Return the active revision for the requested target.
+
+        post: __return__.target_id == target_id
+        """
         target = self.get(target_id)
         activations = [
             event for event in self.activations.list() if event.target_id == target_id
@@ -366,6 +418,13 @@ class CategoryStore(RecordStore[Category]):
         )
 
     def create(self, category: Category) -> Category:
+        """Create a category whose target and optional parent are valid.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is category
+        """
         self._validate_record(category)
         text = serialize_record(category)
         with self._record_lock():
@@ -393,6 +452,10 @@ class CategoryStore(RecordStore[Category]):
             return self._write_locked(category, text)
 
     def current_status(self, category_id: str) -> str:
+        """Return the category's latest recorded status.
+
+        post: __return__ in ('unexplored', 'explored', 'deferred', 'not-applicable')
+        """
         category = self.get(category_id)
         events = [
             event for event in self.events.list() if event.category_id == category.id
@@ -402,6 +465,13 @@ class CategoryStore(RecordStore[Category]):
         return max(events, key=lambda event: event.id).status
 
     def append_event(self, event: CategoryEvent) -> CategoryEvent:
+        """Append a category status transition that changes current status.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is event and self.current_status(event.category_id) == event.status
+        """
         self.events._validate_record(event)
         text = serialize_record(event)
         with self._record_lock():
@@ -415,6 +485,11 @@ class CategoryStore(RecordStore[Category]):
     def for_target(
         self, target_id: str, *, status: str | None = None
     ) -> list[Category]:
+        """Return target categories ordered by ID, optionally filtered by status.
+
+        post: all(category.target_id == target_id for category in __return__)
+        post: [category.id for category in __return__] == sorted(category.id for category in __return__)
+        """
         self.targets.get(target_id)
         categories = [
             category for category in self.list() if category.target_id == target_id
@@ -439,6 +514,13 @@ class SessionStore(RecordStore[Session]):
         )
 
     def start(self, session: Session) -> Session:
+        """Start a session from an active revision within its target scope.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is session and self.status(session.id) == 'open'
+        """
         self._validate_record(session)
         text = serialize_record(session)
         with self._record_lock():
@@ -456,6 +538,10 @@ class SessionStore(RecordStore[Session]):
             return self._write_locked(session, text)
 
     def status(self, session_id: str) -> str:
+        """Return whether the requested session is open or finished.
+
+        post: __return__ in ('open', 'finished')
+        """
         self.get(session_id)
         events = self.events_for_session(session_id)
         finished = [event for event in events if event.kind == "finished"]
@@ -466,6 +552,11 @@ class SessionStore(RecordStore[Session]):
         return "finished" if finished else "open"
 
     def events_for_session(self, session_id: str) -> list[SessionEvent]:
+        """Return session events ordered by ID.
+
+        post: all(event.session_id == session_id for event in __return__)
+        post: [event.id for event in __return__] == sorted(event.id for event in __return__)
+        """
         self.get(session_id)
         return sorted(
             (event for event in self.events.list() if event.session_id == session_id),
@@ -473,6 +564,13 @@ class SessionStore(RecordStore[Session]):
         )
 
     def append_event(self, event: SessionEvent) -> SessionEvent:
+        """Append an event to an existing session.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is event
+        """
         self.events._validate_record(event)
         text = serialize_record(event)
         with self._record_lock():
@@ -484,11 +582,25 @@ class SessionStore(RecordStore[Session]):
             return self.events._write_locked(event, text)
 
     def finish(self, event: SessionEvent) -> SessionEvent:
+        """Finish an open session with a finished event.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is event and self.status(event.session_id) == 'finished'
+        """
         if event.kind != "finished":
             raise ExpectationPolicyError("session finish requires a finished event")
         return self.append_event(event)
 
     def append_decision(self, event: SessionEvent) -> SessionEvent:
+        """Append a decision event to an open session.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is event and self.status(event.session_id) == 'open'
+        """
         if event.kind != "decision":
             raise ExpectationPolicyError("session decision requires a decision event")
         return self.append_event(event)
@@ -526,7 +638,15 @@ class CaseStore(RecordStore[Case]):
                     "case session must be open and include the target"
                 )
 
-    def save(self, case: Case) -> Case:
+    def save(self, record: Case) -> Case:
+        """Create a case after validating its target, relations, and session budget.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is record
+        """
+        case = record
         self._validate_record(case)
         text = serialize_record(case)
         with self._record_lock():
@@ -549,8 +669,11 @@ class CaseStore(RecordStore[Case]):
         args: list[Any],
         kwargs: dict[str, Any],
     ) -> Case | None:
-        """Return an exact previously recorded typed invocation, if present."""
-        self.targets.get(target_id)
+        """Find the case matching the exact typed invocation, if recorded.
+
+        raises: RecordNotFoundError
+        post: __return__ is None or (__return__.target_id == target_id and __return__.input_fingerprint == input_fingerprint(target_id, args, kwargs))
+        """
         fingerprint = input_fingerprint(target_id, args, kwargs)
         return next(
             (
@@ -569,6 +692,13 @@ class CaseStore(RecordStore[Case]):
         offset: int = 0,
         category_id: str | None = None,
     ) -> tuple[list[Case], int]:
+        """Return a page of matching cases and the total matching count.
+
+        post: len(__return__[0]) <= limit and __return__[1] >= len(__return__[0])
+        post: all(case.target_id == target_id for case in __return__[0])
+        post: category_id is None or all(category_id in case.category_ids for case in __return__[0])
+        post: [case.id for case in __return__[0]] == sorted(case.id for case in __return__[0])
+        """
         if not 1 <= limit <= 500 or offset < 0:
             raise ValueError(
                 "case pagination requires 1 <= limit <= 500 and offset >= 0"
@@ -587,7 +717,12 @@ class CaseStore(RecordStore[Case]):
         return cases[offset : offset + limit], len(cases)
 
     def create_many(self, cases: list[Case]) -> list[tuple[Case, bool]]:
-        """Preflight the whole batch before saving any new case records."""
+        """Preflight the whole batch before saving any new case records.
+
+        post: len(__return__) == len(cases)
+        post: all(result.target_id == case.target_id and result.input_fingerprint == case.input_fingerprint for case, (result, created) in zip(cases, __return__))
+        post: all(not created or result == case for case, (result, created) in zip(cases, __return__))
+        """
         prepared: list[tuple[Case, str]] = []
         seen_ids: set[str] = set()
         for case in cases:
@@ -649,7 +784,11 @@ class CaseStore(RecordStore[Case]):
             return results
 
     def create_or_get(self, case: Case) -> tuple[Case, bool]:
-        """Converge concurrent identical case additions on one canonical record."""
+        """Converge concurrent identical case additions on one canonical record.
+
+        post: __return__[0].target_id == case.target_id and __return__[0].input_fingerprint == case.input_fingerprint
+        post: not __return__[1] or __return__[0] == case
+        """
         return self.create_many([case])[0]
 
 
@@ -663,7 +802,15 @@ class ExpectationStore(RecordStore[Expectation]):
             root, "target-revisions", TargetRevision, project_uuid
         )
 
-    def save(self, expectation: Expectation) -> Expectation:
+    def save(self, record: Expectation) -> Expectation:
+        """Append an expectation whose case and revision share a target.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is expectation
+        """
+        expectation = record
         self._validate_record(expectation)
         text = serialize_record(expectation)
         with self._record_lock():
@@ -791,7 +938,16 @@ class ReviewStore(RecordStore[Review]):
         self.expectations = ExpectationStore(root, project_uuid)
         self.findings = FindingStore(root, project_uuid)
 
-    def save(self, review: Review) -> Review:
+    def save(self, record: Review) -> Review:
+        """Append a valid expectation or finding review transition.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: ExpectationConflictError
+        raises: DuplicateRecordError
+        post: __return__ is review
+        """
+        review = record
         self._validate_record(review)
         text = serialize_record(review)
         with self._record_lock():
@@ -909,6 +1065,13 @@ class RunStore(RecordStore[Run]):
         )
 
     def create(self, run: Run) -> Run:
+        """Create a run from current, non-conflicting case expectations.
+
+        raises: RecordNotFoundError
+        raises: RunLifecycleError
+        raises: DuplicateRecordError
+        post: __return__ is run and self.status(run.id) == 'started'
+        """
         self._validate_record(run)
         text = serialize_record(run)
         with self._record_lock():
@@ -971,6 +1134,10 @@ class RunStore(RecordStore[Run]):
             return self._write_locked(run, text)
 
     def status(self, run_id: str) -> str:
+        """Return the run's initial or final status.
+
+        post: __return__ in ('started', 'completed', 'interrupted', 'failed')
+        """
         self.get(run_id)
         events = [event for event in self.events.list() if event.run_id == run_id]
         if len(events) > 1:
@@ -978,6 +1145,10 @@ class RunStore(RecordStore[Run]):
         return events[0].status if events else "started"
 
     def append_observation(self, observation: Observation) -> Observation:
+        """Append an observation to an unfinished run.
+
+        post: __return__ == observation
+        """
         self.observations._validate_record(observation)
         text = serialize_record(observation)
         with self._record_lock():
@@ -1000,6 +1171,10 @@ class RunStore(RecordStore[Run]):
             return self.observations._write_locked(observation, text)
 
     def finish(self, event: RunEvent) -> RunEvent:
+        """Append a final event to an unfinished run.
+
+        post: __return__ == event
+        """
         self.events._validate_record(event)
         text = serialize_record(event)
         with self._record_lock():
@@ -1030,6 +1205,11 @@ class RunStore(RecordStore[Run]):
         return [item for item in self.observations.list() if item.run_id == run_id]
 
     def unfinished_case_expectations(self, run_id: str) -> list[CaseExpectation]:
+        """Return run links that do not yet have observations.
+
+        raises: RecordNotFoundError
+        post: all((link.case_id, link.expectation_id) not in {(item.case_id, item.expectation_id) for item in self.observations_for_run(run_id)} for link in __return__)
+        """
         run = self.get(run_id)
         observed = {
             (item.case_id, item.expectation_id)
@@ -1050,7 +1230,15 @@ class FindingStore(RecordStore[Finding]):
         self.runs = RunStore(root, project_uuid)
         self.cases = CaseStore(root, project_uuid)
 
-    def save(self, finding: Finding) -> Finding:
+    def save(self, record: Finding) -> Finding:
+        """Create a finding backed by same-target observations including a mismatch.
+
+        raises: RecordNotFoundError
+        raises: ExpectationPolicyError
+        raises: DuplicateRecordError
+        post: __return__ is record
+        """
+        finding = record
         self._validate_record(finding)
         text = serialize_record(finding)
         with self._record_lock():

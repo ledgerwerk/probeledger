@@ -217,11 +217,11 @@ def test_supersession_and_reviews_preserve_original_records(tmp_path: Path) -> N
         "uno",
         supersedes=original.id,
     )
-    expectations.save(original)
+    expectations.save(record=original)
     expectations.save(replacement)
 
     review = make_review(target.project_uuid, replacement.id, "approve")
-    reviews.save(review)
+    reviews.save(record=review)
 
     assert expectations.get(original.id) == original
     assert expectations.get(replacement.id) == replacement

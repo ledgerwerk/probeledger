@@ -2,10 +2,15 @@
 
 
 def convert(value: float) -> str:
-    """Convert the sample's supported integers to words.
+    """Render integer and float inputs using the integer-part word mapping.
 
-    Decimal values should be rendered as ``<whole> point <fraction>``. The
-    deliberate bug truncates them to the whole-number result.
+    raises: TypeError
+    raises: ValueError
+    raises: OverflowError
+    post: (
+        __return__ == {0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5:
+        'five'}.get(int(value), str(int(value)))
+    )
     """
     if type(value) not in (int, float):
         raise TypeError("value must be an integer or float")

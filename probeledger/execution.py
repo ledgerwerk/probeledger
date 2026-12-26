@@ -12,7 +12,7 @@ import time
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, BinaryIO, Literal
+from typing import IO, Any, Literal
 
 from ledgercore.errors import LedgerCoreError
 from ledgercore.jsonio import dumps_json
@@ -40,7 +40,7 @@ class ExecutionResult:
     error_classification: str | None = None
 
 
-def _capture(stream: BinaryIO) -> tuple[bytes, bool]:
+def _capture(stream: IO[bytes]) -> tuple[bytes, bool]:
     captured = bytearray()
     total = 0
     while chunk := stream.read(8192):
@@ -230,7 +230,17 @@ def run_callable(
     *,
     extra_environment: Mapping[str, str] | None = None,
 ) -> ExecutionResult:
-    """Run one trusted callable in a fresh bounded child process."""
+    """Run a trusted callable with bounded output and structured status.
+
+    raises: ValueError
+    raises: RuntimeError
+    post: __return__.status in ('completed', 'timeout', 'execution_error')
+    post: __return__.duration_seconds >= 0
+    post: len(__return__.stdout.encode('utf-8')) <= MAX_OUTPUT_BYTES
+    post: len(__return__.stderr.encode('utf-8')) <= MAX_OUTPUT_BYTES
+    post: __return__.status != 'completed' or __return__.actual is not None
+    post: __return__.status != 'timeout' or __return__.actual is None
+    """
     try:
         root = project_root.expanduser().resolve(strict=True)
     except OSError as exc:

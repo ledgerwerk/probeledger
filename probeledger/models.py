@@ -36,12 +36,22 @@ class Record(StrictModel):
     @field_validator("id")
     @classmethod
     def validate_id(cls, value: str) -> str:
+        """Validate the record identity for this model kind.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind=cls.record_kind)
 
     @field_validator("created_at")
     @classmethod
     def validate_created_at(cls, value: str) -> str:
+        """Accept only ISO-8601 timestamps in UTC and preserve the input.
+
+        raises: ValueError
+        post: __return__ == value and datetime.fromisoformat(__return__.replace('Z', '+00:00')).utcoffset().total_seconds() == 0
+        """
         try:
             timestamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
         except ValueError as exc:
@@ -55,6 +65,11 @@ class Record(StrictModel):
     @field_validator("project_uuid")
     @classmethod
     def validate_project_uuid(cls, value: str) -> str:
+        """Accept canonical lowercase UUIDs and preserve their text.
+
+        raises: ValueError
+        post: __return__ == value and str(UUID(__return__)) == __return__
+        """
         try:
             canonical = str(UUID(value))
         except ValueError as exc:
@@ -66,6 +81,10 @@ class Record(StrictModel):
     @field_validator("actor")
     @classmethod
     def validate_actor(cls, value: str) -> str:
+        """Reject blank actors without changing accepted values.
+
+        post: __return__ == value and bool(__return__.strip())
+        """
         if not value.strip():
             raise ValueError("actor cannot be blank")
         return value
@@ -73,6 +92,11 @@ class Record(StrictModel):
     @field_validator("provenance")
     @classmethod
     def validate_provenance(cls, value: dict[str, Any]) -> dict[str, Any]:
+        """Validate JSON compatibility and preserve the provenance mapping.
+
+        raises: ValueError
+        post: __return__ is value and isinstance(__return__, dict)
+        """
         validate_json_value(value, path="$.provenance")
         return value
 
@@ -84,6 +108,11 @@ class ReturnOutcome(StrictModel):
     @field_validator("value")
     @classmethod
     def validate_value(cls, value: Any) -> Any:
+        """Validate JSON compatibility and preserve the outcome value.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         validate_json_value(value, path="$.outcome.value")
         return value
 
@@ -96,6 +125,11 @@ class ExceptionOutcome(StrictModel):
     @field_validator("message")
     @classmethod
     def validate_message(cls, value: str | None) -> str | None:
+        """Validate a supplied message as JSON-compatible without changing it.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         if value is not None:
             validate_json_value(value, path="$.outcome.message")
         return value
@@ -115,6 +149,11 @@ class Comparator(StrictModel):
     @field_validator("absolute_tolerance", "relative_tolerance")
     @classmethod
     def validate_tolerance(cls, value: float | None) -> float | None:
+        """Accept absent or finite non-negative tolerances unchanged.
+
+        raises: ValueError
+        post: __return__ is value and (__return__ is None or (not isinstance(__return__, bool) and __return__ >= 0))
+        """
         if value is not None:
             if isinstance(value, bool) or value < 0:
                 raise ValueError("tolerances must be finite non-negative numbers")
@@ -123,6 +162,11 @@ class Comparator(StrictModel):
 
     @model_validator(mode="after")
     def validate_comparator(self) -> Self:
+        """Require tolerances exactly for numeric-tolerance comparators.
+
+        post: __return__ is self
+        post: (self.kind == 'numeric_tolerance') == (self.absolute_tolerance is not None or self.relative_tolerance is not None)
+        """
         has_tolerance = (
             self.absolute_tolerance is not None or self.relative_tolerance is not None
         )
@@ -146,6 +190,11 @@ class Target(Record):
     @field_validator("active_revision_id")
     @classmethod
     def validate_active_revision_id(cls, value: str) -> str:
+        """Validate and preserve the active target-revision ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target-revision")
 
@@ -167,12 +216,22 @@ class TargetRevision(Record):
     @field_validator("target_id")
     @classmethod
     def validate_target_id(cls, value: str) -> str:
+        """Validate and preserve the target ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target")
 
     @field_validator("callable")
     @classmethod
     def validate_callable(cls, value: str) -> str:
+        """Accept module and qualified-name components made of identifiers.
+
+        post: __return__ == value
+        post: len(__return__.split(':')) == 2 and all(part.isidentifier() for component in __return__.split(':') for part in component.split('.'))
+        """
         module, separator, qualified_name = value.partition(":")
         if not separator or not module or not qualified_name:
             raise ValueError("callable must use module:qualified_name syntax")
@@ -185,6 +244,11 @@ class TargetRevision(Record):
     @field_validator("working_directory")
     @classmethod
     def validate_working_directory(cls, value: str) -> str:
+        """Accept project-relative paths without parent traversal.
+
+        post: __return__ == value
+        post: not PurePosixPath(__return__).is_absolute() and '..' not in PurePosixPath(__return__).parts and '\\\\' not in __return__
+        """
         path = PurePosixPath(value)
         if path.is_absolute() or ".." in path.parts or "\\" in value:
             raise ValueError("working_directory must stay relative to the project")
@@ -193,6 +257,10 @@ class TargetRevision(Record):
     @field_validator("timeout_seconds")
     @classmethod
     def validate_timeout(cls, value: float) -> float:
+        """Require a finite, positive timeout without changing its value.
+
+        post: __return__ == value and not isinstance(__return__, bool) and __return__ > 0
+        """
         validate_json_value(value, path="$.timeout_seconds")
         if isinstance(value, bool) or value <= 0:
             raise ValueError("timeout_seconds must be finite and positive")
@@ -218,12 +286,22 @@ class Category(Record):
     @field_validator("target_id")
     @classmethod
     def validate_target_id(cls, value: str) -> str:
+        """Validate and preserve the target ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target")
 
     @field_validator("parent_category_id")
     @classmethod
     def validate_parent_category_id(cls, value: str | None) -> str | None:
+        """Preserve an absent parent ID or validate the supplied category ID.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         if value is None:
             return None
 
@@ -232,11 +310,21 @@ class Category(Record):
     @field_validator("representative_boundaries")
     @classmethod
     def validate_boundaries(cls, value: list[Any]) -> list[Any]:
+        """Validate JSON compatibility and preserve the boundary list.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         validate_json_value(value, path="$.representative_boundaries")
         return value
 
     @model_validator(mode="after")
     def validate_status_reason(self) -> Self:
+        """Require a reason for deferred or not-applicable categories.
+
+        post: __return__ is self
+        post: self.status not in ('deferred', 'not-applicable') or bool(self.review_reason)
+        """
         if self.status in {"deferred", "not-applicable"} and not self.review_reason:
             raise ValueError("deferred and not-applicable categories require a reason")
         return self
@@ -254,10 +342,20 @@ class CategoryEvent(Record):
     @field_validator("category_id")
     @classmethod
     def validate_category_id(cls, value: str) -> str:
+        """Validate and preserve the category ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
         return validate_record_id(value, kind="category")
 
     @model_validator(mode="after")
     def validate_status_reason(self) -> Self:
+        """Require a reason for deferred or not-applicable status events.
+
+        raises: ValueError
+        post: __return__ is self and (self.status not in ('deferred', 'not-applicable') or self.reason is not None)
+        """
         if self.status in {"deferred", "not-applicable"} and self.reason is None:
             raise ValueError("deferred and not-applicable statuses require a reason")
         return self
@@ -272,6 +370,11 @@ class Invocation(StrictModel):
     @field_validator("args", "kwargs")
     @classmethod
     def validate_invocation_values(cls, value: Any) -> Any:
+        """Validate JSON-compatible arguments and preserve the supplied value.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         validate_json_value(value, path="$.invocation")
         return value
 
@@ -294,12 +397,22 @@ class Case(Record):
     @field_validator("target_id")
     @classmethod
     def validate_target_id(cls, value: str) -> str:
+        """Validate and preserve the target ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target")
 
     @field_validator("category_ids")
     @classmethod
     def validate_categories(cls, value: list[str]) -> list[str]:
+        """Require unique valid category IDs while preserving their order.
+
+        raises: ValueError
+        post: __return__ is value and len(set(__return__)) == len(__return__)
+        """
 
         for category_id in value:
             validate_record_id(category_id, kind="category")
@@ -310,6 +423,11 @@ class Case(Record):
     @field_validator("parent_case_id")
     @classmethod
     def validate_parent_case_id(cls, value: str | None) -> str | None:
+        """Preserve an absent parent ID or validate the supplied case ID.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         if value is None:
             return None
 
@@ -318,6 +436,11 @@ class Case(Record):
     @field_validator("session_id")
     @classmethod
     def validate_session_id(cls, value: str | None) -> str | None:
+        """Preserve an absent session ID or validate the supplied ID.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         if value is None:
             return None
 
@@ -325,6 +448,11 @@ class Case(Record):
 
     @model_validator(mode="after")
     def validate_fingerprint(self) -> Self:
+        """Require the fingerprint to match the typed target invocation.
+
+        raises: ValueError
+        post: __return__ is self and self.input_fingerprint == input_fingerprint(self.target_id, self.invocation.args, self.invocation.kwargs)
+        """
         expected = input_fingerprint(
             self.target_id,
             self.invocation.args,
@@ -354,18 +482,33 @@ class Expectation(Record):
     @field_validator("case_id")
     @classmethod
     def validate_case_id(cls, value: str) -> str:
+        """Validate and preserve the case ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="case")
 
     @field_validator("target_revision_id")
     @classmethod
     def validate_target_revision_id(cls, value: str) -> str:
+        """Validate and preserve the target-revision ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target-revision")
 
     @field_validator("supersedes")
     @classmethod
     def validate_supersedes(cls, value: str | None) -> str | None:
+        """Preserve an absent superseded ID or validate the supplied ID.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         if value is None:
             return None
 
@@ -373,6 +516,13 @@ class Expectation(Record):
 
     @model_validator(mode="after")
     def validate_resolved_state(self) -> Self:
+        """Validate resolution state and compatibility with the comparator.
+
+        post: __return__ is self
+        post: (self.outcome is None and bool(self.unresolved_reason)) or (self.outcome is not None and self.unresolved_reason is None)
+        post: not isinstance(self.outcome, ExceptionOutcome) or self.comparator.kind == 'exception'
+        post: not isinstance(self.outcome, ReturnOutcome) or self.comparator.kind != 'exception'
+        """
         if self.outcome is None and not self.unresolved_reason:
             raise ValueError("unresolved expectations require unresolved_reason")
         if self.outcome is not None and self.unresolved_reason is not None:
@@ -405,13 +555,23 @@ class Review(Record):
     @field_validator("reason")
     @classmethod
     def validate_reason(cls, value: str) -> str:
+        """Reject blank reasons and preserve valid reason text.
+
+        raises: ValueError
+        post: __return__ == value and bool(__return__.strip())
+        """
         if not value.strip():
             raise ValueError("review reason cannot be blank")
         return value
 
     @model_validator(mode="after")
     def validate_review_subject(self) -> Self:
+        """Validate the review decision for its subject kind.
 
+        post: __return__ is self
+        post: self.subject_kind != 'expectation' or self.decision in ('approve', 'reject')
+        post: self.subject_kind != 'finding' or self.decision in ('confirm', 'reject', 'duplicate', 'resolve', 'reopen')
+        """
         if self.subject_kind == "expectation":
             validate_record_id(self.subject_id, kind="expectation")
             if self.decision not in {"approve", "reject"}:
@@ -445,6 +605,10 @@ class Session(Record):
     @field_validator("target_ids")
     @classmethod
     def validate_target_ids(cls, value: list[str]) -> list[str]:
+        """Require unique target IDs without changing their order.
+
+        post: __return__ is value and len(set(__return__)) == len(__return__)
+        """
         for target_id in value:
             validate_record_id(target_id, kind="target")
         if len(set(value)) != len(value):
@@ -454,6 +618,10 @@ class Session(Record):
     @field_validator("limits")
     @classmethod
     def validate_limits(cls, value: dict[str, int]) -> dict[str, int]:
+        """Require non-negative session limits.
+
+        post: __return__ is value and all(limit >= 0 for limit in __return__.values())
+        """
         if any(limit < 0 for limit in value.values()):
             raise ValueError("session limits must be non-negative")
         return value
@@ -461,6 +629,11 @@ class Session(Record):
     @field_validator("starting_revision_id")
     @classmethod
     def validate_starting_revision_id(cls, value: str) -> str:
+        """Validate and preserve the starting target-revision ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target-revision")
 
@@ -478,17 +651,32 @@ class SessionEvent(Record):
     @field_validator("session_id")
     @classmethod
     def validate_session_id(cls, value: str) -> str:
+        """Validate and preserve the session ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="session")
 
     @field_validator("details")
     @classmethod
     def validate_details(cls, value: dict[str, Any]) -> dict[str, Any]:
+        """Validate JSON compatibility and preserve the event details.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         validate_json_value(value, path="$.details")
         return value
 
     @model_validator(mode="after")
     def validate_event_kind(self) -> Self:
+        """Require a stop reason exactly for finished session events.
+
+        post: __return__ is self
+        post: (self.kind != 'finished' or self.stop_reason is not None) and (self.kind != 'decision' or self.stop_reason is None)
+        """
         if self.kind == "finished" and self.stop_reason is None:
             raise ValueError("finished session events require a stop reason")
         if self.kind == "decision" and self.stop_reason is not None:
@@ -503,12 +691,22 @@ class CaseExpectation(StrictModel):
     @field_validator("case_id")
     @classmethod
     def validate_case_id(cls, value: str) -> str:
+        """Validate and preserve the case ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="case")
 
     @field_validator("expectation_id")
     @classmethod
     def validate_expectation_id(cls, value: str) -> str:
+        """Validate and preserve the expectation ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="expectation")
 
@@ -533,24 +731,44 @@ class Run(Record):
     @field_validator("target_id")
     @classmethod
     def validate_target_id(cls, value: str) -> str:
+        """Validate and preserve the target ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target")
 
     @field_validator("target_revision_id")
     @classmethod
     def validate_target_revision_id(cls, value: str) -> str:
+        """Validate and preserve the target-revision ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target-revision")
 
     @field_validator("runner_settings")
     @classmethod
     def validate_runner_settings(cls, value: dict[str, Any]) -> dict[str, Any]:
+        """Validate JSON compatibility and preserve runner settings.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         validate_json_value(value, path="$.runner_settings")
         return value
 
     @field_validator("linked_run_id")
     @classmethod
     def validate_linked_run_id(cls, value: str | None) -> str | None:
+        """Preserve an absent linked ID or validate the supplied run ID.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         if value is None:
             return None
 
@@ -558,6 +776,11 @@ class Run(Record):
 
     @model_validator(mode="after")
     def validate_dirty_fingerprint(self) -> Self:
+        """Require a dirty fingerprint only when Git state is known dirty.
+
+        raises: ValueError
+        post: __return__ is self and (self.git_dirty is True or self.dirty_fingerprint is None)
+        """
         if self.git_dirty is not True and self.dirty_fingerprint is not None:
             raise ValueError("a dirty fingerprint requires known dirty Git state")
         return self
@@ -575,6 +798,11 @@ class RunEvent(Record):
     @field_validator("run_id")
     @classmethod
     def validate_run_id(cls, value: str) -> str:
+        """Validate and preserve the run ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="run")
 
@@ -606,24 +834,43 @@ class Observation(Record):
     @field_validator("run_id")
     @classmethod
     def validate_run_id(cls, value: str) -> str:
+        """Validate and preserve the run ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="run")
 
     @field_validator("case_id")
     @classmethod
     def validate_case_id(cls, value: str) -> str:
+        """Validate and preserve the case ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="case")
 
     @field_validator("expectation_id")
     @classmethod
     def validate_expectation_id(cls, value: str) -> str:
+        """Validate and preserve the expectation ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="expectation")
 
     @field_validator("duration_seconds")
     @classmethod
     def validate_duration(cls, value: float) -> float:
+        """Require a finite, non-negative duration without changing its value.
+
+        post: __return__ == value and not isinstance(__return__, bool) and __return__ >= 0
+        """
         validate_json_value(value, path="$.duration_seconds")
         if isinstance(value, bool) or value < 0:
             raise ValueError("duration_seconds must be finite and non-negative")
@@ -632,6 +879,10 @@ class Observation(Record):
     @field_validator("stdout", "stderr")
     @classmethod
     def validate_output_size(cls, value: str) -> str:
+        """Reject captured output that exceeds the UTF-8 byte limit.
+
+        post: __return__ == value and len(__return__.encode('utf-8')) <= MAX_OUTPUT_BYTES
+        """
         if len(value.encode("utf-8")) > MAX_OUTPUT_BYTES:
             raise ValueError(f"captured output exceeds {MAX_OUTPUT_BYTES} bytes")
         return value
@@ -653,6 +904,11 @@ class Finding(Record):
     @field_validator("observation_ids")
     @classmethod
     def validate_observation_ids(cls, value: list[str]) -> list[str]:
+        """Require unique valid observation IDs while preserving their order.
+
+        raises: ValueError
+        post: __return__ is value and len(set(__return__)) == len(__return__)
+        """
 
         for observation_id in value:
             validate_record_id(observation_id, kind="observation")
@@ -663,6 +919,11 @@ class Finding(Record):
     @field_validator("minimized_case_id")
     @classmethod
     def validate_minimized_case_id(cls, value: str | None) -> str | None:
+        """Preserve an absent minimized-case ID or validate the supplied ID.
+
+        raises: ValueError
+        post: __return__ is value
+        """
         if value is None:
             return None
 
@@ -681,12 +942,22 @@ class TargetActivation(Record):
     @field_validator("target_id")
     @classmethod
     def validate_target_id(cls, value: str) -> str:
+        """Validate and preserve the target ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target")
 
     @field_validator("target_revision_id")
     @classmethod
     def validate_target_revision_id(cls, value: str) -> str:
+        """Validate and preserve the target-revision ID.
+
+        raises: ValueError
+        post: __return__ == value
+        """
 
         return validate_record_id(value, kind="target-revision")
 
@@ -710,7 +981,10 @@ RECORD_MODELS = (
 
 
 def json_schemas() -> dict[str, dict[str, Any]]:
-    """Return JSON Schemas for every durable record model."""
+    """Return schemas keyed by every durable record model name.
+
+    post: set(__return__) == {model.__name__ for model in RECORD_MODELS}
+    """
     return {
         model.__name__: model.model_json_schema(mode="validation")
         for model in RECORD_MODELS

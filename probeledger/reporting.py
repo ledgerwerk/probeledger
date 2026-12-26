@@ -272,7 +272,14 @@ def export_approved_fixtures(
     project_uuid: str,
     target_id: str,
 ) -> dict[str, Any]:
-    """Export only resolved, current-revision expectations with latest approval."""
+    """Export only approved, resolved expectations for the active revision.
+
+    raises: RecordNotFoundError
+    post: __return__['schema_version'] == 1
+    post: __return__['target_id'] == target_id
+    post: __return__['target_revision_id'] == revision.id
+    post: all(item['target_revision_id'] == revision.id for item in __return__['fixtures'])
+    """
     targets = TargetStore(data_root, project_uuid)
     target = targets.get(target_id)
     revision = targets.active_revision(target_id)
